@@ -303,7 +303,7 @@
     i.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') go(); });
     document.body.appendChild(m); requestAnimationFrame(function () { m.classList.add('in'); i.focus(); });
   }
-  function boleh(misi, key) { return isAdmin() || gameDone(misi, key); }
+  function boleh(misi, key) { return isAdmin() || SESI.peranan === 'guru' || gameDone(misi, key); }
   var IKON_KUNCI = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#f3d48a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="rgba(60,30,10,.9)"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.3" fill="#f3d48a"></circle></svg>';
   function kunci() {
     var a = document.querySelector('a[data-game="eksplorasi"]'); if (!a) return;
