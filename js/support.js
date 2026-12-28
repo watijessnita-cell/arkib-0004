@@ -317,21 +317,6 @@
       tb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); modal('Permainan 2 masih berkunci', 'Selesaikan Permainan 1 (Rentas Pustaka) dahulu untuk membuka Permainan 2.', [{ t: 'Faham', red: true }]); });
       kad.appendChild(tb);
     } else if (buka2 && tb) tb.remove();
-    var pg = grid.parentElement.querySelector('.dc-akhir');
-    if (!pg) {
-      pg = document.createElement('button'); pg.type = 'button'; pg.className = 'dc-akhir';
-      pg.style.cssText = 'display:inline-flex;align-items:center;gap:10px;margin-top:-4px;padding:10px 30px;border-radius:999px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px;letter-spacing:.05em;cursor:pointer;transition:filter .2s';
-      pg.addEventListener('click', function () {
-        if (!boleh(misi, 'eksplorasi') || !boleh(misi, 'rentas')) { modal('Pengakhiran masih berkunci', 'Selesaikan Permainan 1 dan Permainan 2 dahulu untuk menonton pengakhiran Misi ' + misi + '.', [{ t: 'Faham', red: true }]); return; }
-        tontonAkhir(misi);
-      });
-      grid.parentElement.appendChild(pg);
-    }
-    pg.innerHTML = siap ? '&#9654; Tonton Pengakhiran' : '&#128274; Pengakhiran &middot; berkunci';
-    pg.style.color = siap ? '#3a1204' : 'rgba(244,230,198,.6)';
-    pg.style.background = siap ? 'linear-gradient(180deg,#fbe18a,#e0aa3f 52%,#a8701a)' : 'rgba(10,5,2,.75)';
-    pg.style.border = siap ? '1.5px solid #fff1b8' : '1.5px dashed rgba(214,174,92,.6)';
-    pg.style.boxShadow = siap ? '0 0 22px rgba(255,200,90,.65)' : 'none';
   }
   function tontonAkhir(misi) {
     var src = PENGAKHIRAN[misi];
