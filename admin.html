@@ -38,7 +38,7 @@ a.kembali{display:inline-block;padding:8px 18px;border:1.5px solid #d6ae5c;borde
 @media(prefers-reduced-motion:reduce){.flip{transition:none}}
 </style></head><body>
 <div class="wrap">
-<div id="login"><a class="back kembali" href="index.html" id="kembali-login">‹ Kembali ke laman web</a><div class="flip" id="flip">
+<div id="login"><a class="back kembali" href="Main.dc.html" id="kembali-login">‹ Kembali ke laman web</a><div class="flip" id="flip">
 <div class="face front card"><h2>Log Masuk Guru</h2><p>ARKIB 00:04 · Rekod jawapan murid</p>
 <div id="fguru"><input id="emel" type="email" placeholder="Emel guru" autocomplete="email"><div class="pw"><input id="kata" type="password" placeholder="Kata laluan" autocomplete="current-password"><button type="button" class="eye" data-t="kata" aria-label="Papar kata laluan">👁</button></div></div>
 <div id="fpin" hidden><input id="pin" type="password" placeholder="PIN pentadbir" autocomplete="off"></div>
@@ -55,7 +55,7 @@ a.kembali{display:inline-block;padding:8px 18px;border:1.5px solid #d6ae5c;borde
 <p style="margin:10px 0 0;font-size:16px">Sudah ada akaun? <a class="sw" id="kelogin">Log masuk</a></p></div>
 </div></div>
 <div id="app" hidden>
-<header><h1 id="hdr">ARKIB <em>00:04</em> · Rekod Murid</h1><button id="segar">Muat semula</button><button id="csv">Muat turun CSV</button><a class="back kembali" href="index.html">‹ Kembali</a></header>
+<header><h1 id="hdr">ARKIB <em>00:04</em> · Rekod Murid</h1><button id="segar">Muat semula</button><button id="csv">Muat turun CSV</button><a class="back kembali" href="Main.dc.html">‹ Kembali</a></header>
 <div class="bar" id="tabs"><button id="t1" class="red">Rekod Permainan</button><button id="t2">Maklum Balas</button></div>
 <div class="note" id="mod" hidden></div>
 <div id="mbpane" hidden><div class="tw card" style="padding:0"><table><thead><tr><th>Tarikh</th><th>Nama</th><th>Misi kegemaran</th><th>Penilaian</th><th>Komen</th></tr></thead><tbody id="mbtb"></tbody></table><div class="empty" id="mbkosong" hidden>Belum ada maklum balas.</div></div></div>
@@ -145,7 +145,7 @@ document.querySelector('thead').addEventListener('click',function(e){var k=e.tar
 $('det').addEventListener('click',function(e){if(e.target.id==='det')$('det').classList.remove('on')});
 (function(){var S=null;try{S=JSON.parse(localStorage.getItem('arkib0004.sesi')||'null')}catch(e){}
   var L=$('login');
-  var F=$('flip');if(F)F.style.display='none';var KB=$('kembali-login');if(KB)KB.href='Main.dc.html';
+  var F=$('flip');if(F)F.style.display='none';var KB=$('kembali-login');if(KB)
   var P=document.createElement('div');P.style.cssText='max-width:440px;margin:18vh auto 0;text-align:center;font-size:19px;line-height:1.6';L.appendChild(P);
   function pesan(t){P.innerHTML=t}
   if(!S||!S.peranan){location.replace('Masuk.html');return}
@@ -155,4 +155,4 @@ $('det').addEventListener('click',function(e){if(e.target.id==='det')$('det').cl
   pesan('Memuatkan rekod murid…');
   load().catch(function(e){pesan((e&&e.message&&e.message!=='gagal'&&e.message.indexOf('fetch')<0)?esc(e.message):'Tidak dapat memuatkan rekod. Semak internet dan cuba lagi.')})})();
 })();
-</script></body></html>
+</script><script>document.querySelectorAll('a[href="Main.dc.html"]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('introOK','1')}catch(e){}})});</script></body></html>
