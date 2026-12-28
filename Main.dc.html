@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<script>/* intro sentiasa dimainkan: buka baharu / refresh -> Intro; navigasi dalam laman -> kekal */
+(function(){try{
+ var ok=sessionStorage.getItem('introOK')==='1';sessionStorage.removeItem('introOK');
+ var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},tp=n.type||'navigate',
+  dalam=false;try{dalam=!!document.referrer&&new URL(document.referrer).origin===location.origin&&location.origin!=='null'}catch(e){}
+ if(!location.search.match(/[?&]noIntro/)&&!ok&&(tp==='reload'||!(dalam&&tp!=='reload')))location.replace('Intro.html');
+}catch(e){}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laman Utama · ARKIB 00:04</title>
+<link rel="stylesheet" href="js/laman.css">
+<script src="js/support.js"></script>
+<link rel="stylesheet" href="js/arkib-effects.css?v=20261208a">
+</head>
+<body>
+<div id="dc-stage"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Oswald:wght@400;500&amp;family=IM+Fell+English:ital@0;1&amp;family=Special+Elite&amp;family=Playfair+Display:wght@800;900&amp;family=Marcellus&amp;family=Share+Tech+Mono&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070403}
+a{color:#a3120c}a:hover{color:#e0231a}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #070403; font-family: 'IM Fell English', Georgia, serif; color: #f4e6c6">
+<img src="assets/latar-laman-utama.webp" alt="" style="position: absolute; inset: 0; width: 1474px; height: 900px; object-fit: cover; object-position: left center">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,3,2,0) 18%, rgba(5,3,2,.45) 48%, rgba(5,3,2,.55) 100%); width: 1465px; height: 900px"><main style="position: absolute; top: 105px; left: 274px; display: flex; align-items: flex-start; justify-content: center; padding: 52px 0 0 9%; box-sizing: border-box">
+<div style="width: 880px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="font-family: &quot;IM Fell English&quot;; font-size: 40px; line-height: 1; letter-spacing: .04em; color: #ff2418; transform: skewX(-6deg); text-shadow: 0 0 8px #ff1a0a, 0 0 22px rgba(255,20,10,.75)">00:04</div>
+<h1 style="margin: 22px 0 0; font-family: &quot;Special Elite&quot;; font-weight: 800; font-size: 140px; line-height: 1; letter-spacing: -.005em; white-space: nowrap; text-shadow: 0px 1px 3px #00000033; width: 920px; height: 170px"><span style="background: radial-gradient(circle at 30% 40%, rgba(60,60,60,.55) 0 1px, transparent 1.6px) 0 0/6px 6px, radial-gradient(circle at 70% 70%, rgba(255,255,255,.7) 0 1px, transparent 1.4px) 0 0/9px 9px, linear-gradient(180deg, #ffffff 0%, #e6e6e6 40%, #b3b3b3 75%, #8d8d8d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(0,0,0,.8)) drop-shadow(0 0 10px rgba(255,255,255,.12))">Arkib</span> <span style="background: radial-gradient(circle at 30% 40%, rgba(90,0,0,.55) 0 1px, transparent 1.6px) 0 0/6px 6px, linear-gradient(180deg, #ff3a2a 0%, #e3120c 55%, #a10805 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(255,25,10,.85)) drop-shadow(0 0 30px rgba(255,0,0,.45))">00:04</span></h1>
+<p style="margin: 6px 0 0; font-family: &quot;IM Fell English&quot;; font-size: 46px; line-height: 1.1; color: #f1c75a; text-shadow: 0 2px 0 rgba(0,0,0,.9), 0 0 16px rgba(255,190,80,.3)">Misteri Bermula, Minat Membara.</p>
+<div style="position: relative; width: 730px; height: 3px; margin-top: 22px; background: linear-gradient(90deg, transparent 0%, #c4161c 12%, #e0231a 50%, #c4161c 88%, transparent 100%); box-shadow: 0 0 8px rgba(255,30,20,.5)"><div style="position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%) rotate(45deg); background: linear-gradient(135deg, #fff1b8, #e3b04b 60%, #a8781f); box-shadow: 0 0 12px rgba(255,200,100,.9)"></div></div>
+<div style="margin-top: 34px; filter: drop-shadow(0 14px 26px rgba(0,0,0,.7))">
+<div style="width: 745px; padding: 3px; box-sizing: border-box; background: linear-gradient(180deg, #e2c587, #a8823d 50%, #d9b874); clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px)">
+<div style="padding: 22px 30px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #f7efd9 0%, #eee1c0 60%, #dfcca1 100%); box-shadow: inset 0 0 30px rgba(140,100,40,.35); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)">
+<p style="margin: 0; font-family: &quot;Special Elite&quot;; font-size: 24px; line-height: 37px; color: #1d140b">Sebuah perpustakaan lama.<br>Sebuah arkib rahsia.<br>Dan satu misteri yang hanya dapat diselesaikan<br>dengan ... <span style="color: #c4100c; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px">membaca</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</main></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
+<dc-import name="Nav" active="home" hint-size="100%,84px"></dc-import>
+</div>
+
+</div>
+</script>
+<script type="text/x-dc-logic" id="dc-js">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="js/arkib-effects.js?v=20261208a" defer></script>
+</body>
+</html>

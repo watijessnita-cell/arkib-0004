@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<script>try{var s=JSON.parse(localStorage.getItem("arkib0004.sesi")||"null");if(!s||!s.peranan)location.replace("Masuk.html")}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARKIB 00:04 – Intro</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Cinzel,Georgia,serif}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s}
+#v.on{opacity:1}
+#mula{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;
+ background:radial-gradient(ellipse at center,rgba(40,18,8,.55),rgba(0,0,0,.92)),url(assets/intro-poster.jpg) center/cover;color:#f6d77a;text-align:center}
+#mula.on{display:flex}
+#mula h1{margin:0;font-size:clamp(28px,6vw,64px);letter-spacing:.1em;text-shadow:0 3px 0 #000,0 0 26px rgba(255,170,60,.5)}
+#mula span{font:italic clamp(15px,2.4vw,22px) Georgia,serif;color:#f3dca0;letter-spacing:.1em}
+#mula b{margin-top:10px;padding:14px 38px;border-radius:999px;border:2px solid #fff1b8;color:#3a1204;font-size:clamp(17px,2.4vw,24px);letter-spacing:.08em;
+ background:linear-gradient(180deg,#fbe18a,#e0aa3f 52%,#a8701a);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#langkau{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;padding:9px 20px;border-radius:999px;cursor:pointer;
+ font:700 15px Cinzel,Georgia,serif;letter-spacing:.08em;color:#f3dca0;background:rgba(20,10,5,.7);border:2px solid #c9a24d;opacity:.75;transition:opacity .2s}
+#langkau:hover{opacity:1;background:rgba(60,30,12,.9)}
+#skrin{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;padding:9px 20px;border-radius:999px;cursor:pointer;font:700 15px Cinzel,Georgia,serif;letter-spacing:.08em;color:#f3dca0;background:rgba(20,10,5,.7);border:2px solid #c9a24d;opacity:.75;transition:opacity .2s}
+#skrin:hover{opacity:1;background:rgba(60,30,12,.9)}
+#kelam{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;z-index:9}
+#kelam.on{opacity:1}
+</style></head>
+<body>
+<video id="v" src="assets/intro-arkib.mp4" poster="assets/intro-poster.jpg" playsinline preload="auto"></video>
+<div id="mula"><h1>ARKIB 00:04</h1><span>Misteri Bermula, Minat Membara</span><b>▶ MULA</b></div>
+<button id="skrin" type="button" title="Skrin penuh (F)">⛶ Skrin Penuh</button><button id="langkau" type="button">Langkau ⏭</button>
+<div id="kelam"></div>
+<script>
+(function(){
+ var v=document.getElementById('v'),m=document.getElementById('mula'),k=document.getElementById('kelam'),selesai=false;
+ function masuk(){if(selesai)return;selesai=true;try{sessionStorage.setItem('introTonton','1');sessionStorage.setItem('introOK','1')}catch(e){}
+  try{v.pause()}catch(e){}k.classList.add('on');setTimeout(function(){location.replace('Main.dc.html')},700)}
+ document.getElementById('langkau').onclick=masuk;
+ v.addEventListener('ended',masuk);
+ v.addEventListener('error',masuk);
+ addEventListener('keydown',function(e){if(e.key==='Escape')masuk()});
+ function main(){var p=v.play();v.classList.add('on');if(p&&p.catch)p.catch(function(){v.classList.remove('on');m.classList.add('on')})}
+ m.onclick=function(){m.classList.remove('on');v.classList.add('on');v.currentTime=0;v.play().catch(masuk)};
+
+ function penuh(){var d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var r=e.requestFullscreen||e.webkitRequestFullscreen;r&&r.call(e)}}catch(x){}}
+ function masukPenuh(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement)return;try{var e=d.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;r&&r.call(e)}catch(x){}}
+ document.getElementById('skrin').onclick=penuh;
+ v.addEventListener('dblclick',penuh);
+ addEventListener('keydown',function(e){if(e.key==='f'||e.key==='F')penuh()});
+ /* sentuhan/klik pertama di mana-mana (selain Langkau) terus masuk skrin penuh */
+ addEventListener('pointerdown',function(e){if(e.target.id==='langkau'||e.target.id==='skrin')return;masukPenuh()},{once:true});
+ masukPenuh();
+ main();
+})();
+</script></body></html>

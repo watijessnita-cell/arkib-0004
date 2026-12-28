@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maklum Balas · ARKIB 00:04</title>
+<link rel="stylesheet" href="js/laman.css">
+<script src="js/support.js"></script>
+<script src="js/config.js"></script>
+<link rel="stylesheet" href="js/arkib-effects.css?v=20261208a">
+</head>
+<body>
+<div id="dc-stage"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Oswald:wght@400;500&amp;family=IM+Fell+English:ital@0;1&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070403}
+a{color:#f3d48a}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #070403; font-family: 'IM Fell English', Georgia, serif; color: #f4e6c6">
+<img src="assets/latar-maklum.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,3,2,0) 18%, rgba(5,3,2,.45) 48%, rgba(5,3,2,.55) 100%)"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
+<dc-import name="Nav" active="maklum" hint-size="100%,84px"></dc-import>
+</div>
+<main style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 4% 0 4%; box-sizing: border-box">
+<div style="width: 1000px; max-width: 68%; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<div style="display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 90px; line-height: 1.02; white-space: nowrap; display: flex; align-items: center; gap: 14px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.85))"><span style="background: linear-gradient(180deg, #ffffff 0%, #f6e7c4 40%, #d6b77a 75%, #b38b45 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: &quot;Special Elite&quot;">Maklum Balas</span><svg width="62" height="62" viewBox="0 0 120 120" aria-hidden="true" style="filter: drop-shadow(0 0 10px rgba(230,20,20,.65))"><path d="M114 4C70 10 34 40 18 94l9 2C43 46 78 18 114 4z" fill="#d1161d"></path><path d="M114 4C93 30 66 53 29 71l-4 11C66 67 97 38 114 4z" fill="#8e0d10"></path><path d="M18 94l-8 22 4 1 11-22z" fill="#4a0808"></path></svg></h1>
+<p style="margin: 12px 0 0; padding-left: .48em; font-family: Cinzel, Georgia, serif; font-size: 21px; letter-spacing: .48em; text-transform: uppercase; color: #f3d48a; text-shadow: 0 2px 6px #000">Kongsi Pendapat Anda</p>
+<div style="position: relative; width: 520px; height: 2px; margin-top: 14px; background: linear-gradient(90deg, transparent, #d6ae5c, transparent)"><div style="position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; transform: translate(-50%,-50%) rotate(45deg); background: #f3d48a; box-shadow: 0 0 12px rgba(255,200,100,.9)"></div></div>
+</div>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; max-width: 760px; box-sizing: border-box; padding: 40px 36px; border-radius: 16px; border: 2px solid #d6ae5c; background: radial-gradient(ellipse at 50% 0%, #3b2210, #120904 80%); box-shadow: 0 18px 40px rgba(0,0,0,.8), 0 0 26px rgba(255,180,70,.35), inset 0 0 0 5px #0b0503, inset 0 0 0 6px rgba(214,174,92,.35)">
+<p style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 34px; color: #fbf0d6">Terima kasih!</p>
+<p style="margin: 10px 0 22px; font-size: 19px; color: #e7d6ae">Maklum balas anda telah disimpan di dalam arkib.</p>
+<button type="button" onClick="{{reset}}" style="padding: 10px 26px; border-radius: 999px; border: 1.5px solid #d6ae5c; cursor: pointer; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 15px; color: #f4e6c6; background: linear-gradient(180deg, rgba(40,24,12,.9), rgba(16,9,4,.9))">Hantar maklum balas lain</button>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form style="width: 100%; box-sizing: border-box; padding: 30px 34px 34px; border-radius: 16px; border: 2px solid #d6ae5c; background: radial-gradient(ellipse at 50% 0%, #3b2210, #120904 80%); box-shadow: 0 18px 40px rgba(0,0,0,.8), 0 0 22px rgba(255,180,70,.3), inset 0 0 0 5px #0b0503, inset 0 0 0 6px rgba(214,174,92,.35); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><label for="mb-nama" style="display: block; margin-bottom: 6px; text-align: left; font-family: Cinzel, Georgia, serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #f3d48a">Nama</label><input id="mb-nama" placeholder="Nama anda" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 8px; border: 1px solid #d6ae5c; background: radial-gradient(ellipse at 30% 20%, #f3e6c5, #dcc797); color: #2a1a0c; font-family: 'Special Elite', monospace; font-size: 16px"></div>
+<div><label for="mb-misi" style="display: block; margin-bottom: 6px; text-align: left; font-family: Cinzel, Georgia, serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #f3d48a">Misi kegemaran</label><select id="mb-misi" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 8px; border: 1px solid #d6ae5c; background: radial-gradient(ellipse at 30% 20%, #f3e6c5, #dcc797); color: #2a1a0c; font-family: 'Special Elite', monospace; font-size: 16px"><option>Misi 1 – Rumah Pusaka Sutan Mangatas</option><option>Misi 2 – Darah Sateria</option><option>Misi 3 – Sejarah Mendewasakan Kita</option><option>Misi 4 – Tekstil Warisan</option><option>Misi 5 – Tercatat Dalam Sejarah</option><option>Misi 6 – Ala, Emak Kawinkan Aku!</option><option>Misi 7 – Yang Lama Jangan Dilupakan</option></select></div>
+<div><span style="display: block; margin-bottom: 6px; text-align: left; font-family: Cinzel, Georgia, serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #f3d48a">Penilaian</span>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><button type="button" aria-label="{{s.label}}" onClick="{{s.pick}}" style="{{s.style}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg></button></sc-for>
+</div></div>
+</div>
+<div style="display: flex; flex-direction: column"><label for="mb-komen" style="display: block; margin-bottom: 6px; text-align: left; font-family: Cinzel, Georgia, serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #f3d48a">Komen</label><textarea id="mb-komen" placeholder="Apa yang anda suka? Apa yang boleh diperbaiki?" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 8px; border: 1px solid #d6ae5c; background: radial-gradient(ellipse at 30% 20%, #f3e6c5, #dcc797); color: #2a1a0c; font-family: 'Special Elite', monospace; font-size: 16px; flex: 1; min-height: 190px; resize: none; line-height: 1.5"></textarea></div>
+<div style="grid-column: 1 / -1; display: flex; justify-content: center">
+<button type="button" onClick="{{send}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 34px; border-radius: 999px; border: 1.5px solid #d6ae5c; cursor: pointer; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; color: #f4e6c6; background: linear-gradient(180deg, #8a1010, #4a0505 60%, #300303); box-shadow: 0 0 16px rgba(150,8,8,.7), inset 0 1px 0 rgba(255,210,150,.35)">Hantar Maklum Balas</button>
+</div>
+</form>
+</sc-if>
+<details style="margin: 14px auto 0; text-align: center; font-family: Cinzel, Georgia, serif">
+<summary style="display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(214,174,92,.7); background: rgba(20,10,5,.75); color: #f3d48a; font-size: 13px; font-weight: 700; letter-spacing: .06em">&#9742; Hubungi Admin</summary>
+<div style="display: inline-block; margin-top: 8px; padding: 8px 18px; border-radius: 10px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.55); color: #f4e6c6; font-size: 15px">No. telefon admin: <b style="color: #f3c14b; white-space: nowrap">019-202 5841</b></div>
+</details>
+</div>
+</main>
+</div>
+</script>
+<script type="text/x-dc-logic" id="dc-js">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { rating: 0, sent: false }; }
+  renderVals() {
+    const r = this.state.rating;
+    const stars = [1, 2, 3, 4, 5].map(n => ({
+      label: n + ' bintang',
+      pick: () => this.setState({ rating: n }),
+      style: { width: '46px', height: '46px', display: 'grid', placeItems: 'center', cursor: 'pointer', borderRadius: '10px', border: '1px solid rgba(214,174,92,.55)', background: 'rgba(0,0,0,.35)', color: n <= r ? '#f3c14b' : 'rgba(214,174,92,.35)', filter: n <= r ? 'drop-shadow(0 0 6px rgba(255,190,60,.7))' : 'none' }
+    }));
+    return { stars, sent: this.state.sent, notSent: !this.state.sent, send: () => { try { const g = id => (document.getElementById(id) || {}).value || ''; const k = 'arkib0004.maklumbalas'; const l = JSON.parse(localStorage.getItem(k) || '[]'); const ss = (() => { try { return JSON.parse(localStorage.getItem('arkib0004.sesi') || '{}') || {}; } catch (x) { return {}; } })(); const rec = { jenis: 'maklumbalas', akaun: ss.akaun || '', sekolah: ss.sekolah || '', kelas: ss.kelas || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nama: g('mb-nama'), misi: g('mb-misi'), penilaian: this.state.rating, komen: g('mb-komen'), masa: new Date().toISOString() }; l.push(rec); localStorage.setItem(k, JSON.stringify(l)); try { const u = (window.ARKIB_CONFIG || {}).API_URL; if (u) fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) }).catch(function () {}); } catch (e2) {} } catch (e) {} this.setState({ sent: true }); }, reset: () => this.setState({ sent: false, rating: 0 }) };
+  }
+}
+</script>
+<script src="js/arkib-effects.js?v=20261208a" defer></script>
+</body>
+</html>

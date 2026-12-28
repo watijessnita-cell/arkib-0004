@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misi · ARKIB 00:04</title>
+<link rel="stylesheet" href="js/laman.css">
+<script src="js/support.js"></script>
+<link rel="stylesheet" href="js/arkib-effects.css?v=20261208a">
+</head>
+<body>
+<div id="dc-stage"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Oswald:wght@400;500&amp;family=IM+Fell+English:ital@0;1&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070403}
+a{color:#a3120c}a:hover{color:#e0231a}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #070403; font-family: 'IM Fell English', Georgia, serif; color: #f4e6c6">
+<img src="assets/latar-misi.webp" alt="" style="position: absolute; top: 70px; left: 0; width: 100%; height: calc(100% - 70px); object-fit: cover; object-position: right top">
+<div style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(5,3,2,0) 22%, rgba(5,3,2,.4) 50%, rgba(5,3,2,.55) 100%), linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,0) 45%)"><main style="position: absolute; top: 119px; left: 0px; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 4% 26px; box-sizing: border-box; width: 1314px; height: 719px">
+<div style="width: 760px; max-width: 58%; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<div style="display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 90px; line-height: 1.02; white-space: nowrap; display: flex; align-items: center; gap: 14px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.85))"><span style="background: linear-gradient(180deg, #ffffff 0%, #f6e7c4 40%, #d6b77a 75%, #b38b45 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: &quot;Special Elite&quot;">Misi</span><svg width="62" height="62" viewBox="0 0 120 120" aria-hidden="true" style="filter: drop-shadow(0 0 10px rgba(230,20,20,.65))"><path d="M114 4C70 10 34 40 18 94l9 2C43 46 78 18 114 4z" fill="#d1161d"></path><path d="M114 4C93 30 66 53 29 71l-4 11C66 67 97 38 114 4z" fill="#8e0d10"></path><path d="M18 94l-8 22 4 1 11-22z" fill="#4a0808"></path></svg></h1>
+<p style="margin: 12px 0 0; padding-left: .48em; font-family: Cinzel, Georgia, serif; font-size: 21px; letter-spacing: .48em; text-transform: uppercase; color: #f3d48a; text-shadow: 0 2px 6px #000">Selesaikan Misteri</p>
+<div style="position: relative; width: 520px; height: 2px; margin-top: 14px; background: linear-gradient(90deg, transparent, #d6ae5c, transparent)"><div style="position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; transform: translate(-50%,-50%) rotate(45deg); background: #f3d48a; box-shadow: 0 0 12px rgba(255,200,100,.9)"></div></div>
+</div>
+<div style="width: 100%; max-width: 760px; box-sizing: border-box; padding: 24px 44px; color: #2a1a0c; font-family: 'Special Elite', 'Courier New', monospace; font-size: 19px; line-height: 1.65; background: radial-gradient(ellipse at 30% 20%, #f6eacc, #e6d3a8 55%, #cdb282); box-shadow: inset 0 0 40px rgba(110,70,20,.4), 0 14px 34px rgba(0,0,0,.65); clip-path: polygon(0 6%,3% 0,12% 4%,24% 0,37% 3%,50% 0,63% 4%,76% 0,88% 3%,97% 0,100% 8%,98.5% 50%,100% 92%,96% 100%,84% 96%,70% 100%,56% 97%,42% 100%,28% 96%,14% 100%,3% 97%,0 92%,1.5% 50%)">
+<p style="margin: 0; color: #2a1a0c">Pilih misi untuk membuka untuk <font color="#a3120c"><b><u>membaca</u></b></font>, memahami dan merungkai&nbsp;<span style="color: rgb(163, 18, 12); font-weight: bold; text-decoration: underline; text-underline-offset: 3px">kebenaran</span> di sebalik setiap rahsia.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px">
+<button type="button" aria-label="Misi sebelumnya" onClick="{{prev}}" style="position: relative; width: 62px; height: 62px; border-radius: 50%; border: 3px solid #e7c779; cursor: pointer; display: grid; place-items: center; color: #f3d48a; background: radial-gradient(circle at 40% 35%, #3b2412, #0b0503 70%); box-shadow: 0 8px 22px rgba(0,0,0,.8), 0 0 18px rgba(255,180,70,.45), inset 0 0 0 4px #0b0503, inset 0 0 0 5px rgba(214,174,92,.45)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"></path></svg></button>
+<div id="misi-strip" style="display: flex; align-items: flex-start; gap: 17px; width: 930px; overflow-x: auto; padding: 14px 6px 16px; box-sizing: border-box; scroll-behavior: smooth; scrollbar-width: none">
+<a href="Misi1.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 1</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Rumah Pusaka Sutan Mangatas</span>
+<img src="assets/ikon-misi-1.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi2.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 2</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Darah Sateria</span>
+<img src="assets/ikon-misi-2.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi3.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 3</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Sejarah Mendewasakan Kita</span>
+<img src="assets/ikon-misi-3.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi4.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 4</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Tekstil Warisan</span>
+<img src="assets/ikon-misi-4.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi5.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 5</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Tercatat Dalam Sejarah</span>
+<img src="assets/ikon-misi-5.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi6.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 6</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Ala, Emak Kawinkan Aku!</span>
+<img src="assets/ikon-misi-6.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+<a href="Misi7.dc.html" style="position: relative; flex: 0 0 170px; width: 170px; height: 246px; box-sizing: border-box; padding: 17px 14px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; border-radius: 12px; background: radial-gradient(ellipse at 50% 20%, #3e2613, #170c05 80%); border: 2px solid #d6ae5c; box-shadow: inset 0 0 0 4px #0c0603, inset 0 0 0 5px rgba(214,174,92,.45), 0 12px 26px rgba(0,0,0,.75)">
+<span style="font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 23px; color: #fbf0d6; text-shadow: 0 2px 0 #000">Misi 7</span>
+<span style="font-family: Oswald, sans-serif; font-size: 15px; line-height: 1.2; color: #e9d8b0; min-height: 36px; margin-top: 2px">Yang Lama Jangan Dilupakan</span>
+<img src="assets/ikon-misi-7.webp" alt="" style="width: 100%; height: 112px; object-fit: cover; border-radius: 6px; margin: 8px 0; box-shadow: 0 0 0 1px rgba(214,174,92,.5), 0 6px 14px rgba(0,0,0,.6)">
+<span style="font-family: Cinzel, Georgia, serif; font-size: 12px; letter-spacing: .08em; color: #f3d48a; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(214,174,92,.55); background: rgba(0,0,0,.35)">Mula ›</span>
+</a>
+</div>
+<button type="button" aria-label="Misi seterusnya" onClick="{{next}}" style="position: relative; width: 62px; height: 62px; border-radius: 50%; border: 3px solid #e7c779; cursor: pointer; display: grid; place-items: center; color: #f3d48a; background: radial-gradient(circle at 40% 35%, #3b2412, #0b0503 70%); box-shadow: 0 8px 22px rgba(0,0,0,.8), 0 0 18px rgba(255,180,70,.45), inset 0 0 0 4px #0b0503, inset 0 0 0 5px rgba(214,174,92,.45)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5l7 7-7 7"></path></svg></button>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 10px"><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: #f3d48a"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: #f3d48a"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: #f3d48a"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: #f3d48a"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: #f3d48a"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: transparent"></span><span style="width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid #d6ae5c; background: transparent"></span></div>
+</div>
+</main></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
+<dc-import name="Nav" active="misi" hint-size="100%,84px"></dc-import>
+</div>
+
+</div>
+</script>
+<script type="text/x-dc-logic" id="dc-js">
+class Component extends DCLogic {
+  renderVals() {
+    const go = d => () => { const s = document.getElementById('misi-strip'); if (s) s.scrollBy({ left: d * 187, behavior: 'smooth' }); };
+    return { prev: go(-1), next: go(1) };
+  }
+}
+</script>
+<script src="js/arkib-effects.js?v=20261208a" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<script>try{var s=JSON.parse(localStorage.getItem("arkib0004.sesi")||"null");if(!s||!s.peranan)location.replace("Masuk.html")}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ala, Emak Kahwinkan Aku! · ARKIB 00:04</title>
+<meta name="claude:search" content="Halaman komik Ala, Emak Kahwinkan Aku! dalam laman ARKIB 00:04. Murid membaca komik satu halaman demi satu dengan butang sebelum dan seterusnya, anak panah papan kekunci atau leret, di atas latar gelap bertema arkib.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 30%,#2a160a,#0a0503 75%);color:#f3dca0;font-family:Cinzel,Georgia,serif;overflow:hidden}
+*{box-sizing:border-box}
+.btn{padding:9px 20px;min-height:44px;border-radius:999px;cursor:pointer;font:700 15px Cinzel,Georgia,serif;letter-spacing:.06em;color:#f3dca0;
+ background:rgba(20,10,5,.75);border:2px solid #c9a24d;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:rgba(70,34,12,.95)}
+.btn:disabled{opacity:.35;cursor:default}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
+header h1{margin:0;font-size:clamp(14px,2vw,20px);text-align:center;text-shadow:0 2px 0 #000;flex:1}
+#pentas{position:fixed;inset:68px 0 76px;overflow:auto;display:flex;justify-content:center;align-items:flex-start;touch-action:pan-y pinch-zoom}
+#hal{display:block;height:auto;width:auto;max-height:100%;max-width:96vw;object-fit:contain;border-radius:6px;box-shadow:0 0 0 3px #c9a24d,0 18px 40px rgba(0,0,0,.8);background:#fdf6ea;margin:auto;transition:opacity .25s}
+#pentas.zum #hal{height:auto;width:min(96vw,1240px);max-width:none;max-height:none;margin:0 auto 20px}
+#hal.pudar{opacity:0}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#bil{min-width:96px;text-align:center;font-size:17px}
+@media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1{display:none}#zum{display:none}#pentas{inset:64px 0 72px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Ala, Emak Kahwinkan Aku!</h1><button class="btn" id="zum" type="button" aria-pressed="false">Besarkan</button></header>
+<main id="pentas"><img id="hal" alt="" src="assets/komik/alaemak/1.webp"></main>
+<footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil">1 / 4</span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
+<script>
+{
+ const N=4,K='alaemak',img=document.getElementById('hal'),bil=document.getElementById('bil'),sbl=document.getElementById('sbl'),slp=document.getElementById('slp'),pentas=document.getElementById('pentas'),zum=document.getElementById('zum');
+ let i=1;
+ for(let n=2;n<=N;n++){const p=new Image();p.src='assets/komik/'+K+'/'+n+'.webp'}
+ function tunjuk(n){if(n<1||n>N||n===i)return;i=n;img.classList.add('pudar');setTimeout(()=>{img.src='assets/komik/'+K+'/'+i+'.webp';img.alt='Halaman '+i;pentas.scrollTop=0},180);img.onload=()=>img.classList.remove('pudar');kemas()}
+ function kemas(){bil.textContent=i+' / '+N;sbl.disabled=i===1;slp.disabled=i===N}
+ sbl.addEventListener('click',()=>tunjuk(i-1));slp.addEventListener('click',()=>tunjuk(i+1));
+ zum.addEventListener('click',()=>{const z=pentas.classList.toggle('zum');zum.setAttribute('aria-pressed',z);zum.textContent=z?'Muat Skrin':'Besarkan'});
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight')tunjuk(i+1);if(e.key==='ArrowLeft')tunjuk(i-1)});
+ let x0=null;pentas.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+ pentas.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)tunjuk(d<0?i+1:i-1);x0=null});
+ img.alt='Halaman 1';kemas();
+}
+</script>
+</body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halaman Guru · ARKIB 00:04</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070403 radial-gradient(ellipse at 50% -10%,#3a210f,#100804 60%);color:#f4e6c6;font-family:'IM Fell English',Georgia,serif;min-height:100vh}
+h1,h2,h3,th,button,.lbl{font-family:Cinzel,Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1.5px solid #d6ae5c;padding-bottom:12px;margin-bottom:18px}
+header h1{margin:0;font-size:24px;color:#fbf0d6;flex:1}header h1 em{font-style:normal;color:#e0231a}
+a.back{color:#d6ae5c;text-decoration:none;font-family:Cinzel,serif;font-size:14px}
+.card{background:linear-gradient(180deg,rgba(40,24,12,.9),rgba(16,9,4,.95));border:1.5px solid #d6ae5c;border-radius:12px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+input,select{background:#140a04;color:#f4e6c6;border:1.5px solid #8a6a2f;border-radius:8px;padding:9px 11px;font:inherit;font-size:16px}
+button{padding:9px 18px;border-radius:999px;border:1.5px solid #d6ae5c;background:linear-gradient(180deg,#3a210f,#1c1009);color:#f4e6c6;cursor:pointer;font-weight:700;font-size:13px}
+button.red{background:linear-gradient(180deg,#8a1010,#4a0505 60%,#300303)}button:hover{filter:brightness(1.15)}
+#login{max-width:430px;margin:7vh auto;text-align:center;perspective:1400px}#login h2{margin:0 0 6px;font-size:22px}#login p{margin:0 0 14px;color:#cdb98d}
+#login input{width:100%;margin-bottom:12px;text-align:center}.err{color:#ff8a7a;min-height:20px;margin-top:8px}
+.note{background:#2a1a08;border:1px dashed #d6ae5c;border-radius:8px;padding:9px 12px;margin-bottom:14px;color:#f0d9a0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{text-align:center;padding:12px}.stat b{display:block;font-family:Cinzel,serif;font-size:26px;color:#ffd98a}.stat span{font-size:14px;color:#cdb98d}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input{flex:1;min-width:160px}
+.tw{overflow:auto;max-height:62vh;border:1px solid #5a4020;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{position:sticky;top:0;background:#24140a;color:#ffd98a;text-align:left;padding:9px 10px;font-size:12px;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid #3a2810}tr.row:hover td{background:#2a1a0c;cursor:pointer}
+.ok{color:#8fe08a}.no{color:#ff8a7a}.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid #8a6a2f}
+#det{position:fixed;inset:0;background:rgba(4,2,1,.78);display:none;place-items:center;z-index:20;padding:14px}#det.on{display:grid}
+#det .box{width:min(780px,100%);max-height:88vh;overflow:auto;background:#1c1009;border:1.5px solid #d6ae5c;border-radius:14px;padding:20px 22px}
+#det h3{margin:0 0 4px;font-size:22px;color:#fbf0d6}#det .sub{color:#cdb98d;margin-bottom:12px}
+.q{border:1px solid #4a3416;border-radius:10px;padding:10px 12px;margin:10px 0;background:#140a04}.q .qt{color:#ffd98a;font-weight:700}.q .j{margin-top:6px}.q .bj{color:#a8e0a4;font-size:14px}
+.empty{padding:26px;text-align:center;color:#cdb98d}
+.flip{display:grid;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.15,.2,1)}.flip.on{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity 0s .4s}.face.back{transform:rotateY(180deg)}
+.flip:not(.on) .back,.flip.on .front{pointer-events:none;opacity:0}.flip.on .back,.flip:not(.on) .front{opacity:1;transition:opacity 0s .4s}
+.pw{position:relative}.pw input{padding-right:44px}.pw .eye{position:absolute;right:6px;top:4px;padding:6px 9px;background:none;border:0;font-size:16px;line-height:1;color:#d6ae5c}
+a.kembali{display:inline-block;padding:8px 18px;border:1.5px solid #d6ae5c;border-radius:999px;background:linear-gradient(180deg,#3a210f,#1c1009);text-decoration:none;font-weight:700}
+#kembali-login{margin-bottom:14px}
+#login a.sw{color:#d6ae5c;cursor:pointer;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+</style></head><body>
+<div class="wrap">
+<div id="login"><a class="back kembali" href="index.html" id="kembali-login">‹ Kembali ke laman web</a><div class="flip" id="flip">
+<div class="face front card"><h2>Log Masuk Guru</h2><p>ARKIB 00:04 · Rekod jawapan murid</p>
+<div id="fguru"><input id="emel" type="email" placeholder="Emel guru" autocomplete="email"><div class="pw"><input id="kata" type="password" placeholder="Kata laluan" autocomplete="current-password"><button type="button" class="eye" data-t="kata" aria-label="Papar kata laluan">👁</button></div></div>
+<div id="fpin" hidden><input id="pin" type="password" placeholder="PIN pentadbir" autocomplete="off"></div>
+<button class="red" id="masuk">Masuk</button><div class="err" id="err"></div>
+<p style="margin:10px 0 0;font-size:16px">Belum ada akaun? <a class="sw" id="kedaftar">Daftar di sini</a></p>
+<p style="margin:10px 0 0;font-size:14px"><a class="sw" id="tukar">Masuk sebagai pentadbir (semua kelas)</a></p></div>
+<div class="face back card"><h2>Daftar Guru</h2><p>Akaun baharu untuk melihat rekod kelas anda</p>
+<input id="remel" type="email" placeholder="Emel guru" autocomplete="email">
+<input id="rkelas" type="text" placeholder="Kelas anda (cth: 4 Bestari)" autocomplete="off">
+<div class="pw"><input id="rkata" type="password" placeholder="Kata laluan (min. 6 aksara)" autocomplete="new-password"><button type="button" class="eye" data-t="rkata" aria-label="Papar kata laluan">👁</button></div>
+<div class="pw"><input id="rkata2" type="password" placeholder="Sahkan kata laluan" autocomplete="new-password"><button type="button" class="eye" data-t="rkata2" aria-label="Papar kata laluan">👁</button></div>
+<input id="rkod" type="text" placeholder="Kod pendaftaran guru" autocomplete="off">
+<button class="red" id="daftar">Daftar</button><div class="err" id="err2"></div>
+<p style="margin:10px 0 0;font-size:16px">Sudah ada akaun? <a class="sw" id="kelogin">Log masuk</a></p></div>
+</div></div>
+<div id="app" hidden>
+<header><h1 id="hdr">ARKIB <em>00:04</em> · Rekod Murid</h1><button id="segar">Muat semula</button><button id="csv">Muat turun CSV</button><a class="back kembali" href="index.html">‹ Kembali</a></header>
+<div class="bar" id="tabs"><button id="t1" class="red">Rekod Permainan</button><button id="t2">Maklum Balas</button></div>
+<div class="note" id="mod" hidden></div>
+<div id="mbpane" hidden><div class="tw card" style="padding:0"><table><thead><tr><th>Tarikh</th><th>Nama</th><th>Misi kegemaran</th><th>Penilaian</th><th>Komen</th></tr></thead><tbody id="mbtb"></tbody></table><div class="empty" id="mbkosong" hidden>Belum ada maklum balas.</div></div></div>
+<div id="gamepane">
+<div class="stats card" id="stats"></div>
+<div class="bar"><input id="cari" placeholder="Cari nama atau kelas…"><select id="fm"><option value="">Semua misi</option></select><select id="fk"><option value="">Semua kelas</option></select><select id="fg"><option value="">Semua permainan</option><option value="rentas">Rentas Pustaka</option><option value="eksplorasi">Eksplorasi Arkib</option></select></div>
+<div class="tw card" style="padding:0"><table><thead><tr><th data-k="tarikh">Tarikh</th><th data-k="nama">Nama</th><th data-k="kelas">Kelas</th><th data-k="misi">Misi</th><th data-k="game">Permainan</th><th data-k="markah">Markah</th><th data-k="masa">Masa</th><th data-k="menang">Status</th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="kosong" hidden>Belum ada rekod.</div></div>
+</div></div></div>
+<div id="det"><div class="box" id="detbox"></div></div>
+<script src="js/config.js"></script>
+<script>
+(function(){
+var MISI={1:'Rumah Pusaka Sutan Mangatas',2:'Darah Sateria',3:'Sejarah Mendewasakan Kita',4:'Tekstil Warisan',5:'Tercatat Dalam Sejarah',6:'AlA, emak kawinkan aku!',7:'Yang Lama Jangan Dilupakan'};
+var GAME={rentas:'Rentas Pustaka',eksplorasi:'Eksplorasi Arkib'};
+var API=(window.ARKIB_CONFIG||{}).API_URL||'',PIN='',EMEL='',KATA='',TOKEN='',KLS='',ADMIN=false,ADM=false,DATA=[],MB=[],sortK='tarikh',sortD=-1;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmtT(s){var d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString('ms-MY',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function fmtM(s){s=+s||0;return Math.floor(s/60)+' min '+(s%60)+' s'}
+function localData(){try{return JSON.parse(localStorage.getItem('arkib0004.rekod')||'[]')}catch(e){return[]}}
+function load(){
+  $('err').textContent='';
+  if(!API){DATA=localData();$('mod').hidden=false;$('mod').innerHTML='<b>Mod ujian:</b> API_URL belum disetkan dalam <code>js/config.js</code>, jadi hanya rekod yang dimainkan dalam pelayar ini dipaparkan. Ikut CARA-SETUP-REKOD-MURID.txt supaya rekod semua murid masuk ke satu tempat.';show();return Promise.resolve()}
+  return post({jenis:'data',sub:'rekod'}).then(function(j){
+    if(!j||!j.ok)throw new Error(j&&j.ralat||'gagal');DATA=j.data||[];ADMIN=!!j.admin;KLS=j.sekolah||KLS;$('mod').hidden=true;show();
+  })}
+function post(o){var c=ADM?{pin:PIN}:{akaun:EMEL,token:TOKEN};for(var k in c)o[k]=c[k];return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function loadMB(){
+  if(!API){try{MB=JSON.parse(localStorage.getItem('arkib0004.maklumbalas')||'[]')}catch(e){MB=[]}renderMB();return}
+  post({jenis:'data',sub:'maklumbalas'}).then(function(j){MB=(j&&j.ok&&j.data)||[];renderMB()}).catch(function(){})}
+function renderMB(){var a=MB.slice().sort(function(x,y){return new Date(y.masa||y.tarikh)-new Date(x.masa||x.tarikh)});
+  $('mbtb').innerHTML=a.map(function(r){var n=+r.penilaian||0;return'<tr><td>'+fmtT(r.masa||r.tarikh)+'</td><td>'+esc(r.nama||'(tanpa nama)')+'</td><td>'+esc(r.misi)+'</td><td style="white-space:nowrap;color:#f3c14b">'+'★'.repeat(n)+'<span style="color:#5a4020">'+'★'.repeat(5-n)+'</span></td><td style="white-space:pre-wrap">'+esc(r.komen)+'</td></tr>'}).join('');
+  $('mbkosong').hidden=a.length>0}
+function tab(n){$('gamepane').hidden=n!==1;$('mbpane').hidden=n!==2;$('t1').className=n===1?'red':'';$('t2').className=n===2?'red':'';$('csv').style.display=n===1?'':'none'}
+function show(){$('login').hidden=true;$('app').hidden=false;
+  var sel=$('fm');if(sel.options.length<2){Object.keys(MISI).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent='Misi '+k+' · '+MISI[k];sel.appendChild(o)})}
+  $('t2').style.display='';$('hdr').innerHTML='ARKIB <em>00:04</em> · Rekod Murid'+(ADMIN?' · Semua sekolah':(API?' · '+esc(KLS):''));
+  var fk=$('fk'),cur=fk.value,ks=[],seen={};
+  String(window.__KELAS_GURU||'').split(',').concat(DATA.map(function(r){return r.kelas||''})).forEach(function(k){k=String(k).replace(/\s+/g,' ').trim();var l=k.toLowerCase();if(k&&!seen[l]){seen[l]=1;ks.push(k)}});
+  fk.innerHTML='<option value="">Semua kelas</option>'+ks.map(function(k){return'<option value="'+esc(k.toLowerCase())+'">'+esc(k)+'</option>'}).join('');fk.value=cur;
+  render();loadMB()}
+function filt(){var q=$('cari').value.trim().toLowerCase(),m=$('fm').value,g=$('fg').value,kk=$('fk').value;
+  return DATA.filter(function(r){return(!m||String(r.misi)===m)&&(!kk||String(r.kelas||'').toLowerCase()===kk)&&(!g||r.game===g)&&(!q||((r.nama||'')+' '+(r.kelas||'')).toLowerCase().indexOf(q)>=0)})}
+function render(){
+  var a=filt().slice().sort(function(x,y){var u=x[sortK],v=y[sortK];if(sortK==='markah'){u=x.jumlah?x.markah/x.jumlah:0;v=y.jumlah?y.markah/y.jumlah:0}return(u>v?1:u<v?-1:0)*sortD});
+  var murid={};a.forEach(function(r){murid[(r.nama||'')+'|'+(r.kelas||'')]=1});
+  var avg=a.length?Math.round(a.reduce(function(s,r){return s+(r.jumlah?r.markah/r.jumlah:0)},0)/a.length*100):0;
+  $('stats').innerHTML='<div class="stat"><b>'+a.length+'</b><span>Percubaan</span></div><div class="stat"><b>'+Object.keys(murid).length+'</b><span>Murid</span></div><div class="stat"><b>'+avg+'%</b><span>Purata markah</span></div><div class="stat"><b>'+a.filter(function(r){return r.menang}).length+'</b><span>Selesai</span></div>';
+  $('tb').innerHTML=a.map(function(r){var i=DATA.indexOf(r);var p=r.jumlah?Math.round(r.markah/r.jumlah*100):0;
+    return'<tr class="row" data-i="'+i+'"><td>'+fmtT(r.tarikh)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td>'+esc(r.misi)+' · '+esc(MISI[r.misi]||'')+'</td><td>'+esc(GAME[r.game]||r.game)+'</td><td><b>'+esc(r.markah)+'/'+esc(r.jumlah)+'</b> <span class="pill">'+p+'%</span></td><td>'+fmtM(r.masa)+'</td><td class="'+(r.menang?'ok':'no')+'">'+(r.menang?'Selesai':'Tidak selesai')+'</td></tr>'}).join('');
+  $('kosong').hidden=a.length>0}
+function detail(r){var h='<h3>'+esc(r.nama)+(r.kelas?' · '+esc(r.kelas):'')+'</h3><div class="sub">Misi '+esc(r.misi)+' · '+esc(MISI[r.misi]||'')+' · '+esc(GAME[r.game]||r.game)+' · '+fmtT(r.tarikh)+'<br>Markah <b>'+esc(r.markah)+'/'+esc(r.jumlah)+'</b> · Masa '+fmtM(r.masa)+'</div>';
+  var b=r.butiran||[];if(!b.length)h+='<div class="empty">Tiada butiran jawapan.</div>';
+  b.forEach(function(x){h+='<div class="q"><div class="qt">Soalan '+esc(x.s)+'. '+esc(x.q)+'</div><div class="j">Jawapan murid: <b>'+esc(x.j)+'</b> <span class="'+(x.betul?'ok':'no')+'">'+(x.betul?'✔ betul':'✖ salah')+'</span>'+(x.cuba>1?' <span class="pill">percubaan ke-'+esc(x.cuba)+'</span>':'')+'</div>'+(x.bj&&!x.betul?'<div class="bj">Jawapan betul: '+esc(x.bj)+'</div>':'')+'</div>'});
+  h+='<div style="text-align:right;margin-top:12px"><button id="tutup" class="red">Tutup</button></div>';$('detbox').innerHTML=h;$('det').classList.add('on');$('tutup').onclick=function(){$('det').classList.remove('on')}}
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var rows=[['Tarikh','Nama','Kelas','Misi','Permainan','Markah','Jumlah','Masa (saat)','Selesai','Soalan','Jawapan murid','Betul?']];
+  filt().forEach(function(r){var b=r.butiran||[];var base=[r.tarikh,r.nama,r.kelas,r.misi,GAME[r.game]||r.game,r.markah,r.jumlah,r.masa,r.menang?'Ya':'Tidak'];
+    if(!b.length)rows.push(base.concat(['','','']));else b.forEach(function(x){rows.push(base.concat([x.s+'. '+x.q,x.j,x.betul?'Ya':'Tidak']))})});
+  var blob=new Blob(['﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rekod-murid-arkib.csv';document.body.appendChild(a);a.click();a.remove()}
+function masuk(){ADM=!$('fpin').hidden;PIN=$('pin').value;EMEL=$('emel').value.trim();KATA=$('kata').value;
+  if(!API){load();return}
+  if(ADM?!PIN:(!EMEL||!KATA)){$('err').textContent=ADM?'Masukkan PIN.':'Sila masukkan emel dan kata laluan.';return}
+  $('err').textContent='Menyemak…';load().catch(function(e){$('err').textContent=(e&&e.message&&e.message!=='gagal'&&e.message.indexOf('fetch')<0)?e.message:'Tidak dapat log masuk. Semak emel dan kata laluan, atau daftar akaun baharu.'})}
+function daftar(){var e=$('remel').value.trim(),k=$('rkelas').value.trim(),p=$('rkata').value,p2=$('rkata2').value,kod=$('rkod').value.trim(),er=$('err2');
+  if(!API){er.textContent='API_URL belum disetkan.';return}
+  if(!e||!k||!p||!kod){er.textContent='Sila isi semua ruangan.';return}
+  if(p.length<6){er.textContent='Kata laluan mesti sekurang-kurangnya 6 aksara.';return}
+  if(p!==p2){er.textContent='Kata laluan tidak sama.';return}
+  er.textContent='Mendaftar…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({jenis:'daftar',emel:e,kelas:k,kata:p,kod:kod})}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){er.textContent=j.ralat||'Pendaftaran gagal.';return}
+    ADM=false;EMEL=e;KATA=p;er.textContent='';load().catch(function(){er.textContent='Berjaya didaftarkan. Sila log masuk.'})
+  }).catch(function(){er.textContent='Tidak dapat menghubungi pelayan.'})}
+$('tukar').onclick=function(){var a=$('fpin').hidden;$('fpin').hidden=!a;$('fguru').hidden=a;$('tukar').textContent=a?'Masuk sebagai guru kelas':'Masuk sebagai pentadbir (semua kelas)';$('err').textContent=''};
+$('kedaftar').onclick=function(){$('flip').classList.add('on');$('err').textContent=''};
+$('kelogin').onclick=function(){$('flip').classList.remove('on');$('err2').textContent=''};
+$('daftar').onclick=daftar;
+document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i=$(b.dataset.t);i.type=i.type==='password'?'text':'password'}});
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+$('masuk').onclick=masuk;['pin','emel','kata'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')masuk()})});['remel','rkelas','rkata','rkata2','rkod'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')daftar()})});
+$('segar').onclick=function(){load().catch(function(){alert('Tidak dapat memuat semula data.')})};$('csv').onclick=csv;
+['cari','fm','fg','fk'].forEach(function(i){$(i).addEventListener('input',render)});
+$('tb').addEventListener('click',function(e){var t=e.target.closest('tr.row');if(t)detail(DATA[+t.dataset.i])});
+document.querySelector('thead').addEventListener('click',function(e){var k=e.target.dataset&&e.target.dataset.k;if(!k)return;sortD=sortK===k?-sortD:-1;sortK=k;render()});
+$('det').addEventListener('click',function(e){if(e.target.id==='det')$('det').classList.remove('on')});
+(function(){var S=null;try{S=JSON.parse(localStorage.getItem('arkib0004.sesi')||'null')}catch(e){}
+  var L=$('login');
+  var F=$('flip');if(F)F.style.display='none';var KB=$('kembali-login');if(KB)KB.href='Main.dc.html';
+  var P=document.createElement('div');P.style.cssText='max-width:440px;margin:18vh auto 0;text-align:center;font-size:19px;line-height:1.6';L.appendChild(P);
+  function pesan(t){P.innerHTML=t}
+  if(!S||!S.peranan){location.replace('Masuk.html');return}
+  if(S.peranan==='admin'){ADM=true;try{PIN=localStorage.getItem('arkib0004.pin')||''}catch(e){}}
+  else if(S.peranan==='guru'){ADM=false;EMEL=S.akaun||'';TOKEN=S.token||'';KLS=S.sekolah||'';window.__KELAS_GURU=S.kelas||''}
+  else{pesan('Bahagian Guru hanya untuk guru.<br>Log keluar dahulu, kemudian log masuk sebagai guru.');return}
+  pesan('Memuatkan rekod murid…');
+  load().catch(function(e){pesan((e&&e.message&&e.message!=='gagal'&&e.message.indexOf('fetch')<0)?esc(e.message):'Tidak dapat memuatkan rekod. Semak internet dan cuba lagi.')})})();
+})();
+</script></body></html>

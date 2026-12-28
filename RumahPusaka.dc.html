@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<script>try{var s=JSON.parse(localStorage.getItem("arkib0004.sesi")||"null");if(!s||!s.peranan)location.replace("Masuk.html")}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumah Pusaka Sutan Mangatas · ARKIB 00:04</title>
+<meta name="claude:search" content="Halaman video animasi Aku Rumah Degil tentang Rumah Pusaka Sutan Mangatas di Chow Kit, sebahagian laman ARKIB 00:04. Video dimainkan penuh skrin dengan butang kembali ke Arkib dan butang skrin penuh.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Cinzel,Georgia,serif}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.btn{position:fixed;z-index:5;padding:9px 20px;border-radius:999px;cursor:pointer;font:700 15px Cinzel,Georgia,serif;letter-spacing:.08em;
+ color:#f3dca0;background:rgba(20,10,5,.7);border:2px solid #c9a24d;opacity:.8;transition:opacity .2s;text-decoration:none}
+.btn:hover,.btn:focus-visible{opacity:1;background:rgba(60,30,12,.9)}
+#kembali{left:18px;top:calc(18px + env(safe-area-inset-top))}
+#skrin{right:18px;top:calc(18px + env(safe-area-inset-top))}
+#main{position:fixed;inset:0;z-index:4;display:none;align-items:center;justify-content:center;cursor:pointer;
+ background:radial-gradient(ellipse at center,rgba(40,18,8,.35),rgba(0,0,0,.8))}
+#main.on{display:flex}
+#main b{padding:14px 38px;border-radius:999px;border:2px solid #fff1b8;color:#3a1204;font-size:clamp(17px,2.4vw,24px);letter-spacing:.08em;
+ background:linear-gradient(180deg,#fbe18a,#e0aa3f 52%,#a8701a);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+</style></head>
+<body>
+<video id="v" src="assets/rumah-degil.mp4" poster="assets/rumah-degil-poster.jpg" playsinline controls preload="auto"></video>
+<a id="kembali" class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a>
+<button id="skrin" class="btn" type="button" title="Skrin penuh (F)">⛶ Skrin Penuh</button>
+<div id="main"><b>▶ MAINKAN</b></div>
+<script>
+{
+ const v=document.getElementById('v'),m=document.getElementById('main');
+ function main(){m.classList.remove('on');const p=v.play();if(p&&p.catch)p.catch(()=>m.classList.add('on'))}
+ m.addEventListener('click',main);
+ const p=v.play();if(p&&p.catch)p.catch(()=>m.classList.add('on'));
+ function penuh(){const d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=e.requestFullscreen||e.webkitRequestFullscreen;r&&r.call(e)}}catch(x){}}
+ document.getElementById('skrin').addEventListener('click',penuh);
+ addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')penuh()});
+}
+</script>
+</body></html>

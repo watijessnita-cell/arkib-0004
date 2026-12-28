@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log Masuk · ARKIB 00:04</title>
+<meta name="claude:search" content="Halaman log masuk dan daftar laman ARKIB 00:04. Pengguna memilih Pelajar, Guru atau Admin, kemudian log masuk dengan nama dan kata laluan; kad berpusing ke belakang untuk borang daftar dengan sekolah dan kelas, di atas latar perpustakaan lama yang gelap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English&family=Special+Elite&display=swap">
+<script src="js/config.js"></script>
+<style>
+/* VOICE misteri arkib; IDEA kad keahlian perpustakaan lama yang diterbalikkan; PICTURE latar rak buku gelap + kad bertepi emas; COLOUR hitam-coklat, emas, merah darah; TYPE Cinzel + IM Fell; LAYOUT pilih peranan -> kad log masuk / daftar */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#070403;color:#f4e6c6;font-family:'IM Fell English',Georgia,serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+ background:linear-gradient(rgba(5,3,2,.55),rgba(5,3,2,.85)),url(assets/bg/laman-utama.webp) center/cover fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.wrap{width:min(460px,100%);perspective:1600px}
+.muka{padding:28px 26px 24px;border-radius:18px;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#3b2210,#120904 80%);border:2px solid #d6ae5c;
+ box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 30px rgba(255,180,70,.25),inset 0 0 0 5px #0b0503,inset 0 0 0 6px rgba(214,174,92,.35)}
+h1{margin:0;font:700 clamp(30px,7vw,40px)/1.05 Cinzel,Georgia,serif;color:#fbf0d6;text-shadow:0 3px 0 #000}
+h1 em{font-style:normal;color:#e0231a}
+h2{margin:0 0 4px;font:700 24px Cinzel,Georgia,serif;color:#fbf0d6}
+.sub{margin:6px 0 18px;font-size:18px;color:#f3d48a}
+.naik{animation:naik .5s ease-out both}
+@keyframes naik{from{opacity:0;transform:translateY(14px)}}
+</style>
+</head>
+<body>
+
+<style>
+.pilih{display:grid;gap:12px}
+.pilih button{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 20px;border-radius:14px;cursor:pointer;text-align:left;
+ border:1.5px solid rgba(214,174,92,.6);background:linear-gradient(180deg,rgba(60,30,12,.7),rgba(15,7,3,.85));color:#f4e6c6;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pilih button:hover,.pilih button:focus-visible{transform:translateY(-2px);border-color:#f3c14b;box-shadow:0 0 18px rgba(243,193,75,.35);outline:none}
+.pilih svg{flex:none}
+.pilih b{display:block;font:700 21px Cinzel,Georgia,serif;letter-spacing:.04em;color:#fbf0d6}
+.pilih span{display:block;font-size:16px;color:rgba(244,230,198,.75)}
+</style>
+<div class="wrap" id="s1">
+ <div class="muka naik">
+  <h1>ARKIB <em>00:04</em></h1>
+  <p class="sub">Siapakah anda?</p>
+  <div class="pilih">
+   <button type="button" data-p="pelajar"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f3c14b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><div><b>Pelajar</b><span>Main misi dan baca arkib</span></div></button>
+   <button type="button" data-p="guru"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f3c14b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4M7 9h6M7 12h9"/></svg><div><b>Guru</b><span>Semak rekod murid sekolah anda</span></div></button>
+   <button type="button" data-p="admin"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f3c14b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg><div><b>Admin</b><span>Pentadbir laman</span></div></button>
+  </div>
+ </div>
+</div>
+
+<style>
+.kad3d{display:grid;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.kad3d.balik{transform:rotateY(180deg)}
+.kad3d>.muka{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.kad3d>.belakang{transform:rotateY(180deg)}
+.kad3d>.muka{position:relative;padding-top:44px}
+.kembali{position:absolute;top:10px;left:14px;padding:8px;background:none;border:0;color:#f3d48a;font:700 14px Cinzel,Georgia,serif;cursor:pointer}
+label{display:block;margin:11px 0 5px;text-align:left;font:13px Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#f3d48a}
+input{width:100%;padding:10px 14px;border-radius:8px;border:1px solid #d6ae5c;background:radial-gradient(ellipse at 30% 20%,#f3e6c5,#dcc797);color:#2a1a0c;font:16px 'Special Elite',monospace}
+input:focus-visible,button:focus-visible{outline:2px solid #f3c14b;outline-offset:2px}
+.tambah{display:flex;gap:8px}.tambah input{flex:1}
+.tambah button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid #d6ae5c;background:rgba(60,30,12,.8);color:#f3d48a;font:700 14px Cinzel,Georgia,serif;cursor:pointer}
+.cip{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cip span{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 12px;border-radius:999px;background:rgba(243,193,75,.18);border:1px solid #d6ae5c;color:#fbf0d6;font-size:15px}
+.cip button{width:28px;height:28px;border:0;border-radius:50%;background:none;color:#f3d48a;font-size:18px;line-height:1;cursor:pointer}
+.nota{margin:6px 0 0;text-align:left;font-size:14px;color:rgba(244,230,198,.7)}
+.ralat{min-height:22px;margin-top:10px;color:#ff8a7a;font-size:16px}
+.btn{margin-top:4px;min-height:46px;padding:11px 40px;border-radius:999px;border:1.5px solid #d6ae5c;cursor:pointer;font:700 18px Cinzel,Georgia,serif;letter-spacing:.05em;color:#f4e6c6;
+ background:linear-gradient(180deg,#8a1010,#4a0505 60%,#300303);box-shadow:0 0 16px rgba(150,8,8,.7),inset 0 1px 0 rgba(255,210,150,.35)}
+.btn:disabled{opacity:.6;cursor:wait}
+.bawah{margin:16px 0 0;font-size:16px;color:rgba(244,230,198,.8)}
+.bawah button{padding:6px 4px;background:none;border:0;color:#f3c14b;font:700 16px 'IM Fell English',Georgia,serif;text-decoration:underline;cursor:pointer}
+</style>
+<div class="wrap" id="s2" hidden>
+ <div class="kad3d" id="kad">
+  <form class="muka depan" id="fmasuk" novalidate>
+   <button type="button" class="kembali" data-balik>‹ Tukar peranan</button>
+   <h2 id="tmasuk">Log Masuk Pelajar</h2>
+   <div id="akaun">
+    <label for="mnama">Nama penuh</label><input id="mnama" maxlength="60" autocomplete="username">
+    <label for="mkata">Kata laluan</label><input id="mkata" type="password" autocomplete="current-password">
+   </div>
+   <div id="admin" hidden>
+    <label for="pin">PIN admin</label><input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="letter-spacing:.3em;text-align:center">
+   </div>
+   <div class="ralat" id="r1" role="alert"></div>
+   <div><button class="btn" id="b1" type="submit">Log Masuk ›</button></div>
+   <p class="bawah" id="kedaftar">Belum ada akaun? <button type="button" id="flip1">Daftar di sini</button></p>
+  </form>
+  <form class="muka belakang" id="fdaftar" novalidate aria-hidden="true">
+   <h2 id="tdaftar">Daftar Pelajar</h2>
+   <label for="dnama">Nama penuh</label><input id="dnama" maxlength="60" autocomplete="name">
+   <label for="dsekolah">Sekolah</label><input id="dsekolah" maxlength="80" autocomplete="organization" placeholder="cth. SMK Taman Desa">
+   <label for="dkelas" id="lkelas">Kelas</label>
+   <div class="tambah"><input id="dkelas" maxlength="20" placeholder="cth. 4 Cekap" autocomplete="off"><button type="button" id="tkelas" hidden>+ Tambah</button></div>
+   <div class="cip" id="cip" hidden></div>
+   <p class="nota" id="nkelas" hidden>Ajar lebih daripada satu kelas? Taip satu kelas, tekan + Tambah, ulang untuk kelas lain.</p>
+   <div id="gkod"><label for="dkod">Kod guru</label><input id="dkod" maxlength="20" autocomplete="off"></div>
+   <label for="dkata">Kata laluan</label><input id="dkata" type="password" autocomplete="new-password">
+   <label for="dkata2">Taip semula kata laluan</label><input id="dkata2" type="password" autocomplete="new-password">
+   <div class="ralat" id="r2" role="alert"></div>
+   <div><button class="btn" id="b2" type="submit">Daftar ›</button></div>
+   <p class="bawah">Sudah ada akaun? <button type="button" id="flip2">Log masuk</button></p>
+  </form>
+ </div>
+</div>
+
+<script>
+{
+ const $ = id => document.getElementById(id);
+ const ADMIN_H = '23808dc83eacc025d55825572f56564620c7b7cd77ecc8dc745d846e04a70c9c';
+ const API = (window.ARKIB_CONFIG || {}).API_URL || '';
+ const NAMA = { pelajar: 'Pelajar', guru: 'Guru', admin: 'Admin' };
+ let p = 'pelajar', KELAS = [];
+ function lukisCip() {
+  const c = $('cip'); c.hidden = !KELAS.length; c.innerHTML = '';
+  KELAS.forEach((k, i) => { const s = document.createElement('span'); s.textContent = k; const b = document.createElement('button'); b.type = 'button'; b.textContent = '\u00d7'; b.setAttribute('aria-label', 'Buang ' + k); b.onclick = () => { KELAS.splice(i, 1); lukisCip(); }; s.appendChild(b); c.appendChild(s); });
+ }
+ function tambahKelas() {
+  const v = $('dkelas').value.replace(/\s+/g, ' ').trim(); if (!v) return;
+  if (!KELAS.some(k => k.toLowerCase() === v.toLowerCase())) KELAS.push(v);
+  $('dkelas').value = ''; lukisCip(); $('dkelas').focus();
+ }
+ const simpan = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} };
+ const baca = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+ const terus = () => location.replace('Intro.html');
+ const ada = baca('arkib0004.sesi');
+ if (ada && ada.peranan) terus();
+
+ function balik(ke) {
+  $('kad').classList.toggle('balik', ke);
+  $('fmasuk').setAttribute('aria-hidden', ke); $('fdaftar').setAttribute('aria-hidden', !ke);
+  $('fmasuk').inert = ke; $('fdaftar').inert = !ke;
+  $('r1').textContent = ''; $('r2').textContent = '';
+  setTimeout(() => (ke ? $('dnama') : $('mnama')).focus({ preventScroll: true }), 500);
+ }
+ function pilih(x) {
+  p = x; const admin = x === 'admin';
+  $('tmasuk').textContent = 'Log Masuk ' + NAMA[x]; $('tdaftar').textContent = 'Daftar ' + NAMA[x];
+  $('akaun').hidden = admin; $('admin').hidden = !admin; $('kedaftar').hidden = admin; $('fdaftar').hidden = admin;
+  const g = x === 'guru'; $('gkod').hidden = !g; $('tkelas').hidden = !g; $('nkelas').hidden = !g; $('lkelas').textContent = g ? 'Kelas diajar' : 'Kelas';
+  KELAS = []; lukisCip();
+  $('s1').hidden = true; $('s2').hidden = false; $('s2').classList.remove('naik'); void $('s2').offsetWidth; $('s2').classList.add('naik');
+  balik(false); setTimeout(() => (admin ? $('pin') : $('mnama')).focus(), 60);
+ }
+ document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => pilih(b.dataset.p)));
+ document.querySelector('[data-balik]').addEventListener('click', () => { $('s2').hidden = true; $('s1').hidden = false; });
+ $('flip1').addEventListener('click', () => balik(true));
+ $('tkelas').addEventListener('click', tambahKelas);
+ $('dkelas').addEventListener('keydown', e => { if (e.key === 'Enter' && p === 'guru') { e.preventDefault(); tambahKelas(); } });
+ $('flip2').addEventListener('click', () => balik(false));
+
+ async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+ async function api(o) { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }); return r.json(); }
+ function mula(j) {
+  try { localStorage.removeItem('arkib0004.admin'); localStorage.removeItem('arkib0004.pin'); } catch (e) {}
+  simpan('arkib0004.player', { nama: j.nama, kelas: j.kelas, sekolah: j.sekolah, akaun: j.akaun });
+  simpan('arkib0004.sesi', { peranan: j.peranan, nama: j.nama, akaun: j.akaun, sekolah: j.sekolah, kelas: j.kelas, token: j.token, masa: Date.now() });
+  terus();
+ }
+ async function hantar(o, r, b) {
+  const salah = t => { r.textContent = t; b.disabled = false; };
+  if (!API) return salah('Sambungan pelayan belum disetkan.');
+  r.textContent = o.jenis === 'daftar' ? 'Mendaftar…' : 'Menyemak…'; b.disabled = true;
+  let j; try { j = await api(o); } catch (x) { return salah('Tidak dapat menghubungi pelayan. Semak internet dan cuba lagi.'); }
+  if (!j || !j.ok) return salah((j && j.ralat) || 'Cuba lagi.');
+  if (j.peranan !== p) return salah(j.peranan === 'guru' ? 'Ini akaun guru. Tekan "Tukar peranan" dan pilih Guru.' : 'Ini akaun pelajar. Tekan "Tukar peranan" dan pilih Pelajar.');
+  mula(j);
+ }
+ $('fmasuk').addEventListener('submit', async e => {
+  e.preventDefault(); const r = $('r1'); r.textContent = '';
+  if (p === 'admin') {
+   const pin = $('pin').value.trim(); if (!pin) { r.textContent = 'Masukkan PIN admin.'; return; }
+   let h = ''; try { h = await sha('arkib0004:' + pin); } catch (x) { r.textContent = 'Pelayar ini tidak dapat menyemak PIN.'; return; }
+   if (h !== ADMIN_H) { $('pin').value = ''; r.textContent = 'PIN salah.'; return; }
+   simpan('arkib0004.admin', h); simpan('arkib0004.pin', pin); simpan('arkib0004.sesi', { peranan: 'admin', nama: 'Admin', masa: Date.now() }); return terus();
+  }
+  const nama = $('mnama').value.trim(), kata = $('mkata').value;
+  if (!nama || !kata) { r.textContent = 'Sila isi nama dan kata laluan.'; return; }
+  hantar({ jenis: 'masuk', nama, kata }, r, $('b1'));
+ });
+ $('fdaftar').addEventListener('submit', e => {
+  e.preventDefault(); const r = $('r2');
+  const o = { jenis: 'daftar', peranan: p, nama: $('dnama').value.trim(), sekolah: $('dsekolah').value.trim(), kelas: p === 'guru' ? KELAS.concat($('dkelas').value.trim() ? [$('dkelas').value.replace(/\s+/g, ' ').trim()] : []).filter((k, i, a) => a.findIndex(x => x.toLowerCase() === k.toLowerCase()) === i).join(', ') : $('dkelas').value.trim(), kod: $('dkod').value.trim(), kata: $('dkata').value };
+  if (!o.nama || !o.sekolah || !o.kelas || !o.kata || (p === 'guru' && !o.kod)) { r.textContent = 'Sila isi semua ruangan.'; return; }
+  if (o.kata.length < 6) { r.textContent = 'Kata laluan mesti sekurang-kurangnya 6 aksara.'; return; }
+  if (o.kata !== $('dkata2').value) { r.textContent = 'Kata laluan tidak sama.'; return; }
+  hantar(o, r, $('b2'));
+ });
+ $('fdaftar').inert = true;
+}
+</script>
+</body></html>
