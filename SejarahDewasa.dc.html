@@ -16,18 +16,25 @@ html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#2e
 .btn:disabled{opacity:.35;cursor:default}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
 header h1{margin:0;font-size:clamp(14px,2vw,20px);text-align:center;text-shadow:0 2px 0 #000;flex:1}
-#muzik{min-width:170px;justify-content:center}
-#muzik[aria-pressed=true]{background:linear-gradient(180deg,#7a4a12,#3a1d06);border-color:#f3c14b}
+#panelMuzik{position:fixed;right:18px;bottom:18px;z-index:50;padding:7px;border:1px solid rgba(238,196,112,.9);border-radius:15px;background:linear-gradient(145deg,rgba(30,11,8,.98),rgba(5,4,4,.98));box-shadow:0 14px 34px rgba(0,0,0,.62),0 0 22px rgba(177,20,18,.28),inset 0 1px rgba(255,239,201,.18)}
+#muzik{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(214,174,92,.5);border-radius:10px;background:linear-gradient(180deg,#5d1710,#210806);color:#d6ae5c;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.2),0 4px 0 #100403,0 8px 16px rgba(0,0,0,.45);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#muzik:hover{transform:translateY(-2px);border-color:#f0cb7c;box-shadow:0 0 16px rgba(214,174,92,.28)}
+#muzik span{font:700 22px/1 Georgia,serif;text-shadow:0 0 10px currentColor}
+#muzik[aria-pressed=true] span{color:#ffdb83;animation:nota 1.2s ease-in-out infinite alternate}
+#muzik[aria-pressed=false] span{opacity:.55}
+@keyframes nota{from{transform:translateY(1px) rotate(-6deg)}to{transform:translateY(-3px) rotate(6deg)}}
+@media(max-width:600px){#panelMuzik{right:9px;bottom:9px}}
 footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #bil{min-width:110px;text-align:center;font-size:17px}
 #meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center}
 #geser{transition:transform .9s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 22px 30px rgba(0,0,0,.75))}
 .hlm{background:#fdf6ea;overflow:hidden}.hlm img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #biasa{display:none;max-height:100%;max-width:96vw;border-radius:6px;box-shadow:0 0 0 3px #c9a24d}
-@media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1{display:none}#muzik{min-width:0}#meja{inset:64px 0 72px}}
+@media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1{display:none}#meja{inset:64px 0 72px}}
 </style></head>
 <body>
-<header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Sejarah Mendewasakan Kita</h1><button class="btn" id="muzik" type="button" aria-pressed="false">♪ Bunyi: Mati</button></header>
+<header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Sejarah Mendewasakan Kita</h1><button class="btn" id="skrin" type="button" title="Skrin penuh">⛶ Skrin Penuh</button></header>
+<div id="panelMuzik"><button id="muzik" type="button" aria-pressed="false" aria-label="Bunyi latar: Mati" title="Bunyi latar"><span>♫</span></button></div>
 <main id="meja"><div id="geser"></div><img id="biasa" alt=""></main>
 <footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil"></span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -142,7 +149,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
  function bunyiLatar(on) {
   try {
    sedia(); if (ac.state === 'suspended') ac.resume();
-   hidup = on; const b = document.getElementById('muzik'); b.setAttribute('aria-pressed', on); b.textContent = on ? '♪ Bunyi: Hidup' : '♪ Bunyi: Mati';
+   hidup = on; const b = document.getElementById('muzik'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Bunyi latar: Hidup' : 'Bunyi latar: Mati');
    bg.induk.gain.cancelScheduledValues(ac.currentTime); bg.induk.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.4);
    if (on && !jadual) { tAkhir = ac.currentTime + 0.1; jadual = setInterval(pusing, 90); pusing(); }
    if (!on && jadual) { const j = jadual; jadual = null; setTimeout(() => { if (!hidup) clearInterval(j); else jadual = j; }, 1500); }
@@ -150,9 +157,13 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
   } catch (e) { }
  }
  document.getElementById('muzik').addEventListener('click', () => bunyiLatar(!hidup));
+ { const sk = document.getElementById('skrin');
+   const kemasSkrin = () => { sk.textContent = document.fullscreenElement ? '⛶ Keluar Skrin Penuh' : '⛶ Skrin Penuh'; };
+   sk.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); });
+   document.addEventListener('fullscreenchange', () => { kemasSkrin(); setTimeout(() => dispatchEvent(new Event('resize')), 120); }); }
  let mahu = true; try { mahu = localStorage.getItem('arkib0004.bunyiKomik') !== '0'; } catch (e) { }
  const mula1 = () => { if (mahu && !hidup) bunyiLatar(true); removeEventListener('pointerdown', mula1, true); removeEventListener('keydown', mula1, true); };
- addEventListener('pointerdown', e => { if (e.target.id === 'muzik') return; mula1(); }, { capture: true, once: true });
+ addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#muzik')) return; mula1(); }, { capture: true, once: true });
  addEventListener('keydown', mula1, true);
  document.addEventListener('visibilitychange', () => { if (bg) bg.induk.gain.setTargetAtTime(document.hidden || !hidup ? 0 : 0.9, ac.currentTime, 0.2); });
  function biasa() { // jika pustaka gagal dimuat: paparan satu halaman
