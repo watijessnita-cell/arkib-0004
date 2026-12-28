@@ -3,13 +3,13 @@
 <script>try{var s=JSON.parse(localStorage.getItem("arkib0004.sesi")||"null");if(!s||!s.peranan)location.replace("Masuk.html")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yang Lama Jangan Dilupakan · ARKIB 00:04</title>
-<meta name="claude:search" content="Buku komik Yang Lama Jangan Dilupakan dalam laman ARKIB 00:04. Murid menyelak halaman komik seperti buku sebenar, dengan halaman berpusing pada tulang buku, menggunakan butang, anak panah papan kekunci, klik pada halaman atau leret, di atas latar gelap bertema arkib.">
+<meta name="claude:search" content="Buku komik Yang Lama Jangan Dilupakan dalam laman ARKIB 00:04. Murid menyelak halaman komik seperti buku sebenar dengan lenturan kertas, menggunakan butang, anak panah, klik atau tarik sudut halaman, di atas latar gelap bertema arkib.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
 <style>
-/* VOICE misteri arkib; IDEA buku komik lama yang diselak di atas meja; PICTURE buku terbuka dengan halaman berpusing pada tulang buku; COLOUR coklat gelap, emas; TYPE Cinzel; LAYOUT buku di tengah, butang di bawah */
+/* VOICE misteri arkib; IDEA buku komik lama di atas meja; PICTURE buku di tengah dengan halaman melentur bila diselak; COLOUR coklat gelap, emas; TYPE Cinzel; LAYOUT buku di tengah, butang di bawah */
 html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#2e180b,#0a0503 75%);color:#f3dca0;font-family:Cinzel,Georgia,serif;overflow:hidden}
 *{box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .btn{padding:9px 20px;min-height:44px;border-radius:999px;cursor:pointer;font:700 15px Cinzel,Georgia,serif;letter-spacing:.06em;color:#f3dca0;
  background:rgba(20,10,5,.75);border:2px solid #c9a24d;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
 .btn:hover,.btn:focus-visible{background:rgba(70,34,12,.95)}
@@ -19,105 +19,68 @@ header h1{margin:0;font-size:clamp(14px,2vw,20px);text-align:center;text-shadow:
 header .ruang{width:170px}
 footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #bil{min-width:110px;text-align:center;font-size:17px}
-#meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
-.buku{position:relative;display:flex;perspective:2600px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.75))}
-.hal{position:relative;overflow:hidden;background:#fdf6ea;cursor:pointer}
-.hal img,.daun img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.hal.kosong{background:transparent;cursor:default}
-.kiri{border-radius:6px 0 0 6px}.kanan{border-radius:0 6px 6px 0}.tunggal{border-radius:6px}
-.kiri::after,.kanan::after{content:"";position:absolute;top:0;bottom:0;width:40px;pointer-events:none}
-.kiri::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28))}
-.kanan::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.28))}
-.hal.kosong::after{display:none}
-.daun{position:absolute;top:0;transform-style:preserve-3d;z-index:3;pointer-events:none}
-.muka{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fdf6ea}
-.muka.blk{transform:rotateY(180deg)}
-.muka::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.25));opacity:var(--teduh,0);transition:opacity .7s}
+#meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center}
+#geser{transition:transform .9s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 22px 30px rgba(0,0,0,.75))}
+#biasa{display:none;max-height:100%;max-width:96vw;border-radius:6px;box-shadow:0 0 0 3px #c9a24d}
 @media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1,header .ruang{display:none}#meja{inset:64px 0 72px}}
 </style></head>
 <body>
 <header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Yang Lama Jangan Dilupakan</h1><span class="ruang"></span></header>
-<main id="meja"><div class="buku" id="buku" aria-live="polite"></div></main>
+<main id="meja"><div id="geser"></div><img id="biasa" alt=""></main>
 <footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil"></span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
- const N = 3, K = 'yanglama', V = '?v=1', R = 1240 / 1754, MASA = 750;
- const buku = document.getElementById('buku'), bil = document.getElementById('bil'), sbl = document.getElementById('sbl'), slp = document.getElementById('slp');
- const src = n => 'assets/komik/' + K + '/' + n + '.webp' + V;
- for (let n = 1; n <= N; n++) { const p = new Image(); p.src = src(n); }
- let dua = false, pw = 0, ph = 0, i = 1, sibuk = false;
- // dua halaman: hamparan [kiri,kanan] = [i-1? , i] ; i ialah halaman kanan (ganjil), hamparan pertama [kosong,1]
+ const N = 3, K = 'yanglama', V = '?v=1', R = 1240 / 1754;
+ const geser = document.getElementById('geser'), bil = document.getElementById('bil'), sbl = document.getElementById('sbl'), slp = document.getElementById('slp');
+ const imej = Array.from({ length: N }, (_, k) => 'assets/komik/' + K + '/' + (k + 1) + '.webp' + V);
+ let pf = null, pw = 0, ph = 0, dua = false, idx = 0;
  function ukur() {
   const W = innerWidth - 24, H = innerHeight - (innerWidth <= 600 ? 136 : 144);
   dua = innerWidth >= 900 && N > 1;
-  ph = dua ? Math.min(H, (W / 2) / R) : Math.min(H, W / R); pw = Math.round(ph * R); ph = Math.round(ph);
- }
- function hal(n, cls) {
-  const d = document.createElement('div'); d.className = 'hal ' + cls; d.style.width = pw + 'px'; d.style.height = ph + 'px';
-  if (n >= 1 && n <= N) { const im = document.createElement('img'); im.src = src(n); im.alt = 'Halaman ' + n; im.draggable = false; d.appendChild(im); } else d.classList.add('kosong');
-  return d;
- }
- function kiriKanan(x) { return [x - 1, x]; }
- function lukis() {
-  buku.innerHTML = '';
-  if (dua) { const [a, b] = kiriKanan(i); const L = hal(a, 'kiri'), Rr = hal(b, 'kanan'); L.onclick = () => ke(-1); Rr.onclick = () => ke(1); buku.append(L, Rr); }
-  else { const h = hal(i, 'tunggal'); h.onclick = e => ke(e.offsetX < pw / 3 ? -1 : 1); buku.append(h); }
-  kemas();
+  ph = dua ? Math.min(H, (W / 2) / R) : Math.min(H, W / R); pw = Math.floor(ph * R); ph = Math.floor(ph);
  }
  function kemas() {
-  if (dua) { const [a, b] = kiriKanan(i); const t = [a, b].filter(n => n >= 1 && n <= N); bil.textContent = t.join('–') + ' / ' + N; sbl.disabled = i <= 1; slp.disabled = i >= N; }
-  else { bil.textContent = i + ' / ' + N; sbl.disabled = i <= 1; slp.disabled = i >= N; }
- }
- function muka(n, blk) { const m = document.createElement('div'); m.className = 'muka' + (blk ? ' blk' : ''); if (n >= 1 && n <= N) { const im = document.createElement('img'); im.src = src(n); im.alt = ''; m.appendChild(im); } else m.style.background = 'transparent'; return m; }
- function selak(daun, dari, ke2, asal, siap) {
-  daun.style.transformOrigin = asal; daun.style.transform = 'rotateY(' + dari + 'deg)';
-  buku.appendChild(daun); daun.getBoundingClientRect();
-  daun.style.transition = 'transform ' + MASA + 'ms cubic-bezier(.45,.05,.25,1)';
-  daun.querySelectorAll('.muka').forEach(m => m.style.setProperty('--teduh', 1));
-  requestAnimationFrame(() => { daun.style.transform = 'rotateY(' + ke2 + 'deg)'; });
-  let selesai = false; const tamat = () => { if (selesai) return; selesai = true; siap(); sibuk = false; };
-  daun.addEventListener('transitionend', tamat, { once: true }); setTimeout(tamat, MASA + 120);
- }
- function ke(arah) {
-  if (sibuk) return;
+  let teks, ofs = 0;
   if (dua) {
-   const j = i + 2 * arah; if (j < 1 || j > N + 1 || (arah > 0 && i >= N) || (arah < 0 && i <= 1)) return;
-   sibuk = true; const [a, b] = kiriKanan(i), [c, d] = kiriKanan(j);
-   const daun = document.createElement('div'); daun.className = 'daun'; daun.style.width = pw + 'px'; daun.style.height = ph + 'px';
-   const kids = buku.children;
-   if (arah > 0) { // kanan berpusing ke kiri
-    daun.style.left = pw + 'px'; daun.append(muka(b, false), muka(c, true));
-    kids[1].replaceWith(Object.assign(hal(d, 'kanan'), { onclick: () => ke(1) }));
-    selak(daun, 0, -180, 'left center', () => { i = j; lukis(); });
-   } else { // kiri berpusing ke kanan
-    daun.style.left = '0px'; daun.append(muka(a, false), muka(d, true));
-    kids[0].replaceWith(Object.assign(hal(c, 'kiri'), { onclick: () => ke(-1) }));
-    selak(daun, 0, 180, 'right center', () => { i = j; lukis(); });
-   }
-   i = j; kemas();
-  } else {
-   const j = i + arah; if (j < 1 || j > N) return;
-   sibuk = true;
-   const daun = document.createElement('div'); daun.className = 'daun'; daun.style.left = '0px'; daun.style.width = pw + 'px'; daun.style.height = ph + 'px';
-   if (arah > 0) {
-    daun.append(muka(i, false), muka(0, true));
-    buku.firstChild.replaceWith(hal(j, 'tunggal'));
-    selak(daun, 0, -180, 'left center', () => { i = j; lukis(); });
-   } else {
-    daun.append(muka(j, false), muka(0, true));
-    selak(daun, -180, 0, 'left center', () => { i = j; lukis(); });
-   }
-   i = j; kemas();
-  }
+   if (idx === 0) { teks = '1'; ofs = -pw / 2; }
+   else { const a = idx % 2 ? idx : idx - 1; const t = [a + 1, a + 2].filter(n => n <= N); teks = t.join('–'); if (t.length === 1) ofs = pw / 2; }
+  } else teks = String(idx + 1);
+  geser.style.transform = 'translateX(' + ofs + 'px)';
+  bil.textContent = teks + ' / ' + N;
+  sbl.disabled = idx <= 0;
+  slp.disabled = dua ? (idx === 0 ? N <= 1 : (idx % 2 ? idx : idx - 1) + 2 >= N) : idx >= N - 1;
  }
- function mula() { ukur(); if (dua && i % 2 === 0) i += 1; if (!dua) i = Math.min(i, N); lukis(); }
- sbl.addEventListener('click', () => ke(-1)); slp.addEventListener('click', () => ke(1));
- addEventListener('keydown', e => { if (e.key === 'ArrowRight') ke(1); if (e.key === 'ArrowLeft') ke(-1); });
- let x0 = null; const meja = document.getElementById('meja');
- meja.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
- meja.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ke(d < 0 ? 1 : -1); x0 = null; });
- let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (!sibuk) mula(); }, 200); });
- mula();
+ function bina() {
+  ukur();
+  if (pf) { try { pf.destroy(); } catch (e) { } pf = null; }
+  geser.innerHTML = ''; const kotak = document.createElement('div'); geser.appendChild(kotak);
+  geser.style.width = (dua ? pw * 2 : pw) + 'px'; geser.style.height = ph + 'px';
+  pf = new St.PageFlip(kotak, {
+   width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !dua, autoSize: false,
+   maxShadowOpacity: 0.55, drawShadow: true, flippingTime: 1000, startPage: Math.min(idx, N - 1),
+   mobileScrollSupport: false, swipeDistance: 30, showPageCorners: true, startZIndex: 2
+  });
+  pf.loadFromImages(imej);
+  pf.on('flip', e => { idx = e.data; kemas(); });
+  idx = pf.getCurrentPageIndex(); kemas();
+ }
+ function biasa() { // jika pustaka gagal dimuat: paparan satu halaman
+  geser.style.display = 'none'; const im = document.getElementById('biasa'); im.style.display = 'block';
+  const papar = () => { im.src = imej[idx]; im.alt = 'Halaman ' + (idx + 1); bil.textContent = (idx + 1) + ' / ' + N; sbl.disabled = idx <= 0; slp.disabled = idx >= N - 1; };
+  sbl.onclick = () => { if (idx > 0) { idx--; papar(); } }; slp.onclick = () => { if (idx < N - 1) { idx++; papar(); } };
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') slp.onclick(); if (e.key === 'ArrowLeft') sbl.onclick(); });
+  papar();
+ }
+ if (typeof St === 'undefined' || !St.PageFlip) biasa();
+ else {
+  sbl.addEventListener('click', () => pf && pf.flipPrev('top'));
+  slp.addEventListener('click', () => pf && pf.flipNext('top'));
+  addEventListener('keydown', e => { if (!pf) return; if (e.key === 'ArrowRight') pf.flipNext('top'); if (e.key === 'ArrowLeft') pf.flipPrev('top'); });
+  let tm, lebar = innerWidth, tinggi = innerHeight;
+  addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(innerWidth - lebar) > 40 || Math.abs(innerHeight - tinggi) > 60) { lebar = innerWidth; tinggi = innerHeight; bina(); } }, 250); });
+  bina();
+ }
 }
 </script>
 </body></html>
