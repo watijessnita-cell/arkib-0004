@@ -141,6 +141,7 @@
   if(/\/games\//.test(location.pathname)||/admin\.html/.test(location.pathname))return;
   function pasang(){
     if(document.getElementById('arkib-guru-link'))return;
+    try{var S=JSON.parse(localStorage.getItem('arkib0004.sesi')||'null');if(!S||(S.peranan!=='guru'&&S.peranan!=='admin'))return;}catch(e){return;}
     var a=document.createElement('a');
     a.id='arkib-guru-link';a.href='admin.html';a.target='_blank';a.rel='noopener';
     a.textContent='🔒 Bahagian Guru';

@@ -335,7 +335,7 @@
   function cipSesi() {
     if (document.getElementById('dc-sesi')) return;
     var c = document.createElement('div'); c.id = 'dc-sesi';
-    c.style.cssText = 'position:fixed;left:150px;bottom:14px;z-index:60;display:flex;align-items:center;color:#f3d48a;font:700 13px Cinzel,Georgia,serif;letter-spacing:.03em;max-width:calc(100vw - 170px)';
+    c.style.cssText = 'position:fixed;left:' + (SESI.peranan === 'pelajar' ? 12 : 150) + 'px;bottom:14px;z-index:60;display:flex;align-items:center;color:#f3d48a;font:700 13px Cinzel,Georgia,serif;letter-spacing:.03em;max-width:calc(100vw - 170px)';
     var lbl = { pelajar: 'Pelajar', guru: 'Guru', admin: 'Admin' }[SESI.peranan] || '';
     var t = document.createElement('span'); t.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     t.textContent = lbl + (SESI.peranan === 'admin' ? '' : ' · ' + (SESI.nama || '') + (SESI.kelas ? ' (' + SESI.kelas + ')' : ''));
