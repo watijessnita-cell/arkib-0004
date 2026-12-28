@@ -16,17 +16,18 @@ html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#2e
 .btn:disabled{opacity:.35;cursor:default}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
 header h1{margin:0;font-size:clamp(14px,2vw,20px);text-align:center;text-shadow:0 2px 0 #000;flex:1}
-header .ruang{width:170px}
+#muzik{min-width:170px;justify-content:center}
+#muzik[aria-pressed=true]{background:linear-gradient(180deg,#7a4a12,#3a1d06);border-color:#f3c14b}
 footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #bil{min-width:110px;text-align:center;font-size:17px}
 #meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center}
 #geser{transition:transform .9s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 22px 30px rgba(0,0,0,.75))}
 .hlm{background:#fdf6ea;overflow:hidden}.hlm img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #biasa{display:none;max-height:100%;max-width:96vw;border-radius:6px;box-shadow:0 0 0 3px #c9a24d}
-@media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1,header .ruang{display:none}#meja{inset:64px 0 72px}}
+@media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1{display:none}#muzik{min-width:0}#meja{inset:64px 0 72px}}
 </style></head>
 <body>
-<header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Sejarah Mendewasakan Kita</h1><span class="ruang"></span></header>
+<header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Sejarah Mendewasakan Kita</h1><button class="btn" id="muzik" type="button" aria-pressed="false">♪ Bunyi: Mati</button></header>
 <main id="meja"><div id="geser"></div><img id="biasa" alt=""></main>
 <footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil"></span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -81,6 +82,79 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
    s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
   } catch (e) { }
  }
+ /* ---------- Bunyi latar tersendiri bagi setiap komik (dijana, tiada fail) ---------- */
+ const TEMA = 'sejarah', SKALA = n => 440 * Math.pow(2, (n - 69) / 12);
+ let bg = null, hidup = false, jadual = null, tAkhir = 0, langkah = 0;
+ function sedia() {
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  if (bg) return;
+  const ir = ac.createBuffer(2, ac.sampleRate * 2.6, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 3); }
+  const gema = ac.createConvolver(); gema.buffer = ir;
+  const induk = ac.createGain(); induk.gain.value = 0; induk.connect(ac.destination);
+  const basah = ac.createGain(); basah.gain.value = 0.35; gema.connect(basah); basah.connect(induk);
+  bg = { induk, gema };
+ }
+ function ke2(n) { n.connect(bg.induk); n.connect(bg.gema); }
+ function nada(f, t, dur, jenis, kuat, pecah) { // nada asas dengan sampul
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = jenis || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kuat, t + (pecah || 0.01)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); ke2(g); o.start(t); o.stop(t + dur + 0.05); return o;
+ }
+ function bising(t, dur, frek, q, kuat) {
+  const n = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0);
+  for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 4);
+  const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = frek; f.Q.value = q;
+  const g = ac.createGain(); g.gain.value = kuat; s.connect(f); f.connect(g); ke2(g); s.start(t);
+ }
+ const pilih = a => a[Math.floor(Math.random() * a.length)];
+ const CORAK = {
+  // Tekstil Warisan: bunyi gamelan lembut dan gong, seperti suasana bengkel kain warisan
+  tekstil: { tempo: 0.55, main(t, i) {
+   const sl = [62, 64, 67, 69, 71, 74, 76]; if (i % 2 === 0 || Math.random() < 0.4) { const f = SKALA(pilih(sl)); nada(f, t, 2.2, 'sine', 0.16); nada(f * 2.76, t, 0.9, 'sine', 0.04); }
+   if (i % 16 === 0) { nada(SKALA(38), t, 5, 'sine', 0.22, 0.03); nada(SKALA(38) * 1.01, t, 5, 'sine', 0.12, 0.03); }
+   if (i % 4 === 2) nada(SKALA(pilih([50, 55, 57])), t, 1.2, 'triangle', 0.05);
+  } },
+  // Ala, Emak Kahwinkan Aku!: rentak kompang dan melodi riang majlis perkahwinan
+  alaemak: { tempo: 0.27, main(t, i) {
+   const k = i % 8, pukul = [1, 0, 1, 0, 1, 1, 0, 1][k];
+   if (pukul) { bising(t, 0.12, k % 4 === 0 ? 700 : 1100, 1.4, 0.55); nada(k % 4 === 0 ? 110 : 150, t, 0.18, 'sine', 0.25, 0.004); }
+   const lagu = [67, 69, 71, 74, 71, 69, 67, 64, 67, 69, 71, 72, 74, 72, 71, 69];
+   if (i % 2 === 0) nada(SKALA(lagu[(i / 2) % lagu.length]), t, 0.45, 'triangle', 0.08, 0.02);
+   if (i % 8 === 0) nada(SKALA(pilih([43, 48, 50])), t, 1.6, 'sine', 0.08);
+  } },
+  // Yang Lama Jangan Dilupakan: suasana dapur kampung pagi - kicauan burung dan petikan gambus
+  yanglama: { tempo: 0.42, main(t, i) {
+   const ms = [62, 63, 66, 67, 69, 70, 73, 74];
+   if (i % 3 !== 1 || Math.random() < 0.3) { const f = SKALA(ms[(Math.floor(i / 2) * 3 + (i % 2)) % ms.length]); nada(f, t, 0.9, 'sawtooth', 0.035, 0.005); nada(f / 2, t, 0.7, 'triangle', 0.04, 0.005); }
+   if (Math.random() < 0.22) { const o = nada(2600 + Math.random() * 1500, t, 0.18, 'sine', 0.035, 0.01); o.frequency.exponentialRampToValueAtTime(1800 + Math.random() * 2400, t + 0.15); }
+   if (i % 8 === 0) bising(t, 0.08, 400, 2, 0.12);
+  } },
+  // Sejarah Mendewasakan Kita: detik jam (jam saku) dan iringan tenang yang mendalam
+  sejarah: { tempo: 0.5, main(t, i) {
+   bising(t, 0.03, i % 2 ? 2500 : 3400, 8, 0.5); nada(i % 2 ? 1800 : 2300, t, 0.04, 'square', 0.015, 0.002);
+   if (i % 8 === 0) { const ak = [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 55]][(i / 8) % 4];
+    ak.forEach(n => { nada(SKALA(n), t, 4.6, 'triangle', 0.045, 1.2); nada(SKALA(n) * 1.004, t, 4.6, 'sine', 0.03, 1.2); }); }
+   if (i % 4 === 2 && Math.random() < 0.5) nada(SKALA(pilih([69, 72, 76, 74])), t, 1.8, 'sine', 0.05, 0.05);
+  } }
+ };
+ function pusing() { const c = CORAK[TEMA]; while (tAkhir < ac.currentTime + 0.35) { c.main(Math.max(tAkhir, ac.currentTime + 0.02), langkah++); tAkhir += c.tempo; } }
+ function bunyiLatar(on) {
+  try {
+   sedia(); if (ac.state === 'suspended') ac.resume();
+   hidup = on; const b = document.getElementById('muzik'); b.setAttribute('aria-pressed', on); b.textContent = on ? '♪ Bunyi: Hidup' : '♪ Bunyi: Mati';
+   bg.induk.gain.cancelScheduledValues(ac.currentTime); bg.induk.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.4);
+   if (on && !jadual) { tAkhir = ac.currentTime + 0.1; jadual = setInterval(pusing, 90); pusing(); }
+   if (!on && jadual) { const j = jadual; jadual = null; setTimeout(() => { if (!hidup) clearInterval(j); else jadual = j; }, 1500); }
+   try { localStorage.setItem('arkib0004.bunyiKomik', on ? '1' : '0'); } catch (e) { }
+  } catch (e) { }
+ }
+ document.getElementById('muzik').addEventListener('click', () => bunyiLatar(!hidup));
+ let mahu = true; try { mahu = localStorage.getItem('arkib0004.bunyiKomik') !== '0'; } catch (e) { }
+ const mula1 = () => { if (mahu && !hidup) bunyiLatar(true); removeEventListener('pointerdown', mula1, true); removeEventListener('keydown', mula1, true); };
+ addEventListener('pointerdown', e => { if (e.target.id === 'muzik') return; mula1(); }, { capture: true, once: true });
+ addEventListener('keydown', mula1, true);
+ document.addEventListener('visibilitychange', () => { if (bg) bg.induk.gain.setTargetAtTime(document.hidden || !hidup ? 0 : 0.9, ac.currentTime, 0.2); });
  function biasa() { // jika pustaka gagal dimuat: paparan satu halaman
   geser.style.display = 'none'; const im = document.getElementById('biasa'); im.style.display = 'block';
   const papar = () => { im.src = imej[idx]; im.alt = 'Halaman ' + (idx + 1); bil.textContent = (idx + 1) + ' / ' + N; sbl.disabled = idx <= 0; slp.disabled = idx >= N - 1; };
