@@ -21,6 +21,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
 #bil{min-width:110px;text-align:center;font-size:17px}
 #meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center}
 #geser{transition:transform .9s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 22px 30px rgba(0,0,0,.75))}
+.hlm{background:#fdf6ea;overflow:hidden}.hlm img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #biasa{display:none;max-height:100%;max-width:96vw;border-radius:6px;box-shadow:0 0 0 3px #c9a24d}
 @media(max-width:600px){.btn{padding:8px 14px;font-size:13px}header h1,header .ruang{display:none}#meja{inset:64px 0 72px}}
 </style></head>
@@ -61,7 +62,8 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
    maxShadowOpacity: 0.55, drawShadow: true, flippingTime: 1000, startPage: Math.min(idx, N - 1),
    mobileScrollSupport: false, swipeDistance: 30, showPageCorners: true, startZIndex: 2
   });
-  pf.loadFromImages(imej);
+  const hal = imej.map((u, k) => { const d = document.createElement('div'); d.className = 'hlm'; d.dataset.density = 'soft'; const im = document.createElement('img'); im.src = u; im.alt = 'Halaman ' + (k + 1); im.draggable = false; d.appendChild(im); kotak.appendChild(d); return d; });
+  pf.loadFromHTML(hal);
   pf.on('flip', e => { idx = e.data; kemas(); });
   idx = pf.getCurrentPageIndex(); kemas();
  }
