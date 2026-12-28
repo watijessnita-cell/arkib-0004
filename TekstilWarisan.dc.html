@@ -26,14 +26,14 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
 </style></head>
 <body>
 <header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Tekstil Warisan: Kain Telepuk</h1><button class="btn" id="zum" type="button" aria-pressed="false">Besarkan</button></header>
-<main id="pentas"><img id="hal" alt="" src="assets/komik/tekstil/1.webp"></main>
+<main id="pentas"><img id="hal" alt="" src="assets/komik/tekstil/1.webp?v=2"></main>
 <footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil">1 / 4</span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
 <script>
 {
  const N=4,K='tekstil',img=document.getElementById('hal'),bil=document.getElementById('bil'),sbl=document.getElementById('sbl'),slp=document.getElementById('slp'),pentas=document.getElementById('pentas'),zum=document.getElementById('zum');
  let i=1;
- for(let n=2;n<=N;n++){const p=new Image();p.src='assets/komik/'+K+'/'+n+'.webp'}
- function tunjuk(n){if(n<1||n>N||n===i)return;i=n;img.classList.add('pudar');setTimeout(()=>{img.src='assets/komik/'+K+'/'+i+'.webp';img.alt='Halaman '+i;pentas.scrollTop=0},180);img.onload=()=>img.classList.remove('pudar');kemas()}
+ for(let n=2;n<=N;n++){const p=new Image();p.src='assets/komik/'+K+'/'+n+'.webp?v=2'}
+ function tunjuk(n){if(n<1||n>N||n===i)return;i=n;img.classList.add('pudar');setTimeout(()=>{img.src='assets/komik/'+K+'/'+i+'.webp?v=2';img.alt='Halaman '+i;pentas.scrollTop=0},180);img.onload=()=>img.classList.remove('pudar');kemas()}
  function kemas(){bil.textContent=i+' / '+N;sbl.disabled=i===1;slp.disabled=i===N}
  sbl.addEventListener('click',()=>tunjuk(i-1));slp.addEventListener('click',()=>tunjuk(i+1));
  zum.addEventListener('click',()=>{const z=pentas.classList.toggle('zum');zum.setAttribute('aria-pressed',z);zum.textContent=z?'Muat Skrin':'Besarkan'});
