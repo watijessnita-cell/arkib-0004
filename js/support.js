@@ -350,14 +350,14 @@
   function cipSesi() {
     if (document.getElementById('dc-sesi')) return;
     var c = document.createElement('div'); c.id = 'dc-sesi';
-    c.style.cssText = 'position:fixed;left:150px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:999px;border:1px solid rgba(214,174,92,.7);background:rgba(20,10,5,.88);color:#f3d48a;font:700 13px Cinzel,Georgia,serif;letter-spacing:.03em;max-width:calc(100vw - 170px)';
+    c.style.cssText = 'position:fixed;left:150px;bottom:14px;z-index:60;display:flex;align-items:center;color:#f3d48a;font:700 13px Cinzel,Georgia,serif;letter-spacing:.03em;max-width:calc(100vw - 170px)';
     var lbl = { pelajar: 'Pelajar', guru: 'Guru', admin: 'Admin' }[SESI.peranan] || '';
     var t = document.createElement('span'); t.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     t.textContent = lbl + (SESI.peranan === 'admin' ? '' : ' · ' + (SESI.nama || '') + (SESI.kelas ? ' (' + SESI.kelas + ')' : ''));
     var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Log keluar';
-    b.style.cssText = 'flex:none;padding:5px 12px;border-radius:999px;border:1px solid #d6ae5c;background:linear-gradient(180deg,#8a1010,#4a0505);color:#f4e6c6;font:700 12px Cinzel,Georgia,serif;cursor:pointer';
+    b.style.cssText = 'flex:none;padding:7px 16px;border-radius:999px;border:1px solid #d6ae5c;background:linear-gradient(180deg,#8a1010,#4a0505);color:#f4e6c6;font:700 12px Cinzel,Georgia,serif;cursor:pointer';
     b.onclick = function () { modal('Log keluar?', 'Anda perlu log masuk semula untuk menggunakan laman ini.', [{ t: 'Batal' }, { t: 'Log keluar', red: true, f: function () { try { ['arkib0004.sesi', 'arkib0004.admin', 'arkib0004.player', 'arkib0004.pin'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { } location.replace('Masuk.html'); } }]); };
-    c.appendChild(t); c.appendChild(b); document.body.appendChild(c);
+    c.appendChild(b); document.body.appendChild(c);
   }
 
   /* ---------------- Habuk emas ---------------- */
