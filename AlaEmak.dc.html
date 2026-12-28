@@ -59,13 +59,27 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
   geser.style.width = (dua ? pw * 2 : pw) + 'px'; geser.style.height = ph + 'px';
   pf = new St.PageFlip(kotak, {
    width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !dua, autoSize: false,
-   maxShadowOpacity: 0.55, drawShadow: true, flippingTime: 1000, startPage: Math.min(idx, N - 1),
+   maxShadowOpacity: 0.75, drawShadow: true, flippingTime: 1250, startPage: Math.min(idx, N - 1),
    mobileScrollSupport: false, swipeDistance: 30, showPageCorners: true, startZIndex: 2
   });
   const hal = imej.map((u, k) => { const d = document.createElement('div'); d.className = 'hlm'; d.dataset.density = 'soft'; const im = document.createElement('img'); im.src = u; im.alt = 'Halaman ' + (k + 1); im.draggable = false; d.appendChild(im); kotak.appendChild(d); return d; });
   pf.loadFromHTML(hal);
   pf.on('flip', e => { idx = e.data; kemas(); });
+  pf.on('changeState', e => { if (e.data === 'flipping' || e.data === 'user_fold') bunyi(); });
   idx = pf.getCurrentPageIndex(); kemas();
+ }
+ let ac = null, akhir = 0;
+ function bunyi() { // bunyi kertas diselak (dijana, tiada fail)
+  const t = performance.now(); if (t - akhir < 500) return; akhir = t;
+  try {
+   ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+   const d = 0.55, n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0);
+   for (let k = 0; k < n; k++) { const p = k / n; x[k] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, p * 1.6)), 2) * (1 - p) * (0.6 + 0.4 * Math.random()); }
+   const s = ac.createBufferSource(); s.buffer = b;
+   const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(1800, ac.currentTime); f.frequency.linearRampToValueAtTime(3800, ac.currentTime + d); f.Q.value = 0.7;
+   const g = ac.createGain(); g.gain.value = 0.22;
+   s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+  } catch (e) { }
  }
  function biasa() { // jika pustaka gagal dimuat: paparan satu halaman
   geser.style.display = 'none'; const im = document.getElementById('biasa'); im.style.display = 'block';
@@ -76,9 +90,9 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
  }
  if (typeof St === 'undefined' || !St.PageFlip) biasa();
  else {
-  sbl.addEventListener('click', () => pf && pf.flipPrev('top'));
-  slp.addEventListener('click', () => pf && pf.flipNext('top'));
-  addEventListener('keydown', e => { if (!pf) return; if (e.key === 'ArrowRight') pf.flipNext('top'); if (e.key === 'ArrowLeft') pf.flipPrev('top'); });
+  sbl.addEventListener('click', () => pf && pf.flipPrev('bottom'));
+  slp.addEventListener('click', () => pf && pf.flipNext('bottom'));
+  addEventListener('keydown', e => { if (!pf) return; if (e.key === 'ArrowRight') pf.flipNext('bottom'); if (e.key === 'ArrowLeft') pf.flipPrev('bottom'); });
   let tm, lebar = innerWidth, tinggi = innerHeight;
   addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(innerWidth - lebar) > 40 || Math.abs(innerHeight - tinggi) > 60) { lebar = innerWidth; tinggi = innerHeight; bina(); } }, 250); });
   bina();
