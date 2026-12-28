@@ -16,14 +16,20 @@ html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#2e
 .btn:disabled{opacity:.35;cursor:default}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
 header h1{margin:0;font-size:clamp(14px,2vw,20px);text-align:center;text-shadow:0 2px 0 #000;flex:1}
-#panelMuzik{position:fixed;right:18px;bottom:18px;z-index:50;padding:7px;border:1px solid rgba(238,196,112,.9);border-radius:15px;background:linear-gradient(145deg,rgba(30,11,8,.98),rgba(5,4,4,.98));box-shadow:0 14px 34px rgba(0,0,0,.62),0 0 22px rgba(177,20,18,.28),inset 0 1px rgba(255,239,201,.18)}
+#panelMuzik{display:flex;align-items:center;gap:10px;position:fixed;right:18px;bottom:18px;z-index:50;padding:7px;border:1px solid rgba(238,196,112,.9);border-radius:15px;background:linear-gradient(145deg,rgba(30,11,8,.98),rgba(5,4,4,.98));box-shadow:0 14px 34px rgba(0,0,0,.62),0 0 22px rgba(177,20,18,.28),inset 0 1px rgba(255,239,201,.18)}
 #muzik{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(214,174,92,.5);border-radius:10px;background:linear-gradient(180deg,#5d1710,#210806);color:#d6ae5c;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.2),0 4px 0 #100403,0 8px 16px rgba(0,0,0,.45);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 #muzik:hover{transform:translateY(-2px);border-color:#f0cb7c;box-shadow:0 0 16px rgba(214,174,92,.28)}
 #muzik span{font:700 22px/1 Georgia,serif;text-shadow:0 0 10px currentColor}
 #muzik[aria-pressed=true] span{color:#ffdb83;animation:nota 1.2s ease-in-out infinite alternate}
 #muzik[aria-pressed=false] span{opacity:.55}
 @keyframes nota{from{transform:translateY(1px) rotate(-6deg)}to{transform:translateY(-3px) rotate(6deg)}}
-@media(max-width:600px){#panelMuzik{right:9px;bottom:9px}}
+#kawalVol{display:flex;align-items:center;gap:8px;padding:0 6px 0 2px;color:#f2dca8;font:700 12px/1 Georgia,serif}
+#kawalVol .ikon{font-size:15px;cursor:pointer;user-select:none}
+#vol{-webkit-appearance:none;appearance:none;width:110px;height:6px;border-radius:999px;background:linear-gradient(90deg,#f0cb7c 0 var(--isi,70%),rgba(255,255,255,.18) var(--isi,70%));outline:none;cursor:pointer}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe6a6,#c48a2c);border:2px solid #3a1d06;box-shadow:0 0 8px rgba(240,203,124,.6)}
+#vol::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#e0b25a;border:2px solid #3a1d06}
+#volNilai{min-width:34px;text-align:right}
+@media(max-width:600px){#panelMuzik{right:9px;bottom:9px;gap:6px}#vol{width:80px}}
 footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #bil{min-width:110px;text-align:center;font-size:17px}
 #meja{position:fixed;inset:68px 0 76px;display:flex;align-items:center;justify-content:center}
@@ -34,7 +40,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
 </style></head>
 <body>
 <header><a class="btn" href="Arkib.dc.html">← Kembali ke Arkib</a><h1>Sejarah Mendewasakan Kita</h1><button class="btn" id="skrin" type="button" title="Skrin penuh">⛶ Skrin Penuh</button></header>
-<div id="panelMuzik"><button id="muzik" type="button" aria-pressed="false" aria-label="Bunyi latar: Mati" title="Bunyi latar"><span>♫</span></button></div>
+<div id="panelMuzik"><button id="muzik" type="button" aria-pressed="false" aria-label="Bunyi latar: Mati" title="Bunyi latar"><span>♫</span></button><div id="kawalVol"><span class="ikon" id="volIkon" title="Kelantangan">🔊</span><input id="vol" type="range" min="0" max="100" step="1" value="70" aria-label="Kelantangan bunyi"><span id="volNilai">70%</span></div></div>
 <main id="meja"><div id="geser"></div><img id="biasa" alt=""></main>
 <footer><button class="btn" id="sbl" type="button">← Sebelum</button><span id="bil"></span><button class="btn" id="slp" type="button">Seterusnya →</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
@@ -77,6 +83,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
   idx = pf.getCurrentPageIndex(); kemas();
  }
  let ac = null, akhir = 0;
+ let VOL = 0.7; try { const v = parseFloat(localStorage.getItem('arkib0004.kelantanganKomik')); if (!isNaN(v)) VOL = Math.min(1, Math.max(0, v)); } catch (e) { }
  function bunyi() { // bunyi kertas diselak (dijana, tiada fail)
   const t = performance.now(); if (t - akhir < 500) return; akhir = t;
   try {
@@ -85,7 +92,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
    for (let k = 0; k < n; k++) { const p = k / n; x[k] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, p * 1.6)), 2) * (1 - p) * (0.6 + 0.4 * Math.random()); }
    const s = ac.createBufferSource(); s.buffer = b;
    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(1800, ac.currentTime); f.frequency.linearRampToValueAtTime(3800, ac.currentTime + d); f.Q.value = 0.7;
-   const g = ac.createGain(); g.gain.value = 0.22;
+   const g = ac.createGain(); g.gain.value = 0.31 * VOL;
    s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
   } catch (e) { }
  }
@@ -150,22 +157,31 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-con
   try {
    sedia(); if (ac.state === 'suspended') ac.resume();
    hidup = on; const b = document.getElementById('muzik'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Bunyi latar: Hidup' : 'Bunyi latar: Mati');
-   bg.induk.gain.cancelScheduledValues(ac.currentTime); bg.induk.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.4);
+   bg.induk.gain.cancelScheduledValues(ac.currentTime); bg.induk.gain.setTargetAtTime(on ? 1.3 * VOL : 0, ac.currentTime, 0.4);
    if (on && !jadual) { tAkhir = ac.currentTime + 0.1; jadual = setInterval(pusing, 90); pusing(); }
    if (!on && jadual) { const j = jadual; jadual = null; setTimeout(() => { if (!hidup) clearInterval(j); else jadual = j; }, 1500); }
    try { localStorage.setItem('arkib0004.bunyiKomik', on ? '1' : '0'); } catch (e) { }
   } catch (e) { }
  }
  document.getElementById('muzik').addEventListener('click', () => bunyiLatar(!hidup));
+ { const vol = document.getElementById('vol'), nilai = document.getElementById('volNilai'), ikon = document.getElementById('volIkon');
+   let sebelum = VOL || 0.7;
+   const papar = () => { const p = Math.round(VOL * 100); vol.value = p; vol.style.setProperty('--isi', p + '%'); nilai.textContent = p + '%'; ikon.textContent = p === 0 ? '🔇' : p < 40 ? '🔉' : '🔊'; };
+   const tetap = (v) => { VOL = v; papar(); try { localStorage.setItem('arkib0004.kelantanganKomik', String(v)); } catch (e) { }
+     if (bg && hidup) { bg.induk.gain.cancelScheduledValues(ac.currentTime); bg.induk.gain.setTargetAtTime(1.3 * VOL, ac.currentTime, 0.08); }
+     if (v > 0 && !hidup) bunyiLatar(true); };
+   vol.addEventListener('input', () => tetap(vol.value / 100));
+   ikon.addEventListener('click', () => { if (VOL > 0) { sebelum = VOL; tetap(0); } else tetap(sebelum || 0.7); });
+   papar(); }
  { const sk = document.getElementById('skrin');
    const kemasSkrin = () => { sk.textContent = document.fullscreenElement ? '⛶ Keluar Skrin Penuh' : '⛶ Skrin Penuh'; };
    sk.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); });
    document.addEventListener('fullscreenchange', () => { kemasSkrin(); setTimeout(() => dispatchEvent(new Event('resize')), 120); }); }
  let mahu = true; try { mahu = localStorage.getItem('arkib0004.bunyiKomik') !== '0'; } catch (e) { }
  const mula1 = () => { if (mahu && !hidup) bunyiLatar(true); removeEventListener('pointerdown', mula1, true); removeEventListener('keydown', mula1, true); };
- addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#muzik')) return; mula1(); }, { capture: true, once: true });
+ addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#panelMuzik')) return; mula1(); }, { capture: true, once: true });
  addEventListener('keydown', mula1, true);
- document.addEventListener('visibilitychange', () => { if (bg) bg.induk.gain.setTargetAtTime(document.hidden || !hidup ? 0 : 0.9, ac.currentTime, 0.2); });
+ document.addEventListener('visibilitychange', () => { if (bg) bg.induk.gain.setTargetAtTime(document.hidden || !hidup ? 0 : 1.3 * VOL, ac.currentTime, 0.2); });
  function biasa() { // jika pustaka gagal dimuat: paparan satu halaman
   geser.style.display = 'none'; const im = document.getElementById('biasa'); im.style.display = 'block';
   const papar = () => { im.src = imej[idx]; im.alt = 'Halaman ' + (idx + 1); bil.textContent = (idx + 1) + ' / ' + N; sbl.disabled = idx <= 0; slp.disabled = idx >= N - 1; };
